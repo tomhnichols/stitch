@@ -1,0 +1,3145 @@
+<!DOCTYPE html>
+<!-- saved from url=(0045)file:///C:/Users/thoma/Downloads/index_2.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STITCH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./STITCH prototype FINAL_files/css2" rel="stylesheet">
+<style>
+:root{--ink:#1a1814;--off-white:#f7f3ee;--cream:#ede8e0;--blush:#d4537e;--blush-light:#f5dce6;--sand:#c8b89a;--muted:#8a847a;--serif:"DM Serif Display",Georgia,serif;--mono:"DM Mono",monospace;--sans:"DM Sans",sans-serif;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--sans);background:var(--off-white);color:var(--ink);overflow-x:hidden;}
+html{scroll-behavior:smooth;}
+.page-section{display:none;}
+.page-section.active{display:block;}
+</style>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1814;
+    --off-white: #f7f3ee;
+    --cream: #ede8e0;
+    --blush: #d4537e;
+    --blush-light: #f5dce6;
+    --sand: #c8b89a;
+    --muted: #8a847a;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--off-white);
+    color: var(--ink);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    background: var(--off-white);
+    border-bottom: 1px solid var(--cream);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-cta {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--off-white) !important;
+    background: var(--ink);
+    padding: 0.5rem 1.25rem;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--blush) !important; color: var(--off-white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 3rem 5rem 5rem;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--blush);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.1s forwards;
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.25s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--blush);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 38ch;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.55s forwards;
+  }
+
+  .btn-primary {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    background: var(--blush);
+    color: var(--off-white);
+    padding: 0.9rem 2rem;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--ink); transform: translateY(-1px); }
+
+  .btn-ghost {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--ink); }
+  .btn-ghost::after { content: '→'; transition: transform 0.2s; }
+  .btn-ghost:hover::after { transform: translateX(4px); }
+
+  /* HERO RIGHT — tee mockup */
+  .hero-right {
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tee-wrapper {
+    position: relative;
+    opacity: 0;
+    animation: fadeIn 1s 0.6s forwards;
+  }
+
+  .tee-tag {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  .floating-code {
+    position: absolute;
+    bottom: 3rem;
+    left: 2rem;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+  }
+
+  /* CODE LOOKUP */
+  .lookup-section {
+    background: var(--ink);
+    padding: 6rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .lookup-left h2 {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    color: var(--off-white);
+    margin-bottom: 1rem;
+  }
+
+  .lookup-left h2 em {
+    font-style: italic;
+    color: var(--blush);
+  }
+
+  .lookup-left p {
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--sand);
+    max-width: 36ch;
+  }
+
+  .lookup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .code-input-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--sand);
+    margin-bottom: 0.75rem;
+  }
+
+  .code-input-wrap {
+    display: flex;
+    border: 1.5px solid #3a3832;
+    border-radius: 2px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .code-input-wrap:focus-within { border-color: var(--blush); }
+
+  .char-dots {
+    display: flex;
+    gap: 6px;
+    margin-top: 0.6rem;
+  }
+
+  .char-dot {
+    width: 26px;
+    height: 3px;
+    border-radius: 2px;
+    background: #3a3832;
+    transition: background 0.15s;
+  }
+
+  .char-dot.filled { background: var(--blush); }
+
+  .state-panel {
+    margin-top: 1rem;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.35s, transform 0.35s;
+    pointer-events: none;
+  }
+
+  .state-panel.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+  .loading-state {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    background: #242220;
+    border-radius: 2px;
+  }
+
+  .spinner {
+    width: 14px; height: 14px;
+    border: 2px solid #3a3832;
+    border-top-color: var(--blush);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    flex-shrink: 0;
+  }
+
+  .loading-text {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--sand);
+    letter-spacing: 0.08em;
+  }
+
+  .notfound-state {
+    padding: 1.25rem;
+    background: #242220;
+    border-radius: 2px;
+    border-left: 3px solid #3a3832;
+  }
+
+  .notfound-state .err-label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .notfound-state h4 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--off-white);
+    margin-bottom: 0.3rem;
+    font-weight: 400;
+  }
+
+  .notfound-state p {
+    font-size: 0.8rem;
+    color: var(--sand);
+    line-height: 1.6;
+  }
+
+  .profile-card {
+    background: var(--off-white);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 1rem;
+  }
+
+  .profile-card-top {
+    background: #242220;
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .profile-code-display {
+    font-family: var(--mono);
+    font-size: 2.2rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    color: var(--off-white);
+  }
+
+  .profile-code-display span { color: var(--blush); }
+
+  .profile-badge {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  .profile-card-body { padding: 1.25rem 1.5rem; }
+
+  .profile-name {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+
+  .profile-bio {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+
+  .socials-label {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    color: var(--sand);
+    margin-bottom: 0.6rem;
+  }
+
+  .socials-grid { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .social-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem;
+    background: var(--cream);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.15s;
+    text-decoration: none;
+  }
+
+  .social-row:hover { background: var(--blush-light); }
+
+  .social-platform {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  .social-handle { font-size: 0.85rem; font-weight: 500; color: var(--ink); }
+  .social-arrow { font-size: 0.8rem; color: var(--blush); }
+
+  .profile-footer {
+    border-top: 1px solid var(--cream);
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .profile-footer-note { font-size: 0.72rem; color: var(--muted); font-style: italic; }
+  .report-link { font-size: 0.7rem; color: var(--sand); text-decoration: none; }
+  .report-link:hover { color: var(--muted); }
+
+  .demo-codes {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .demo-tag {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0.8rem;
+    background: #242220;
+    border: 1px solid #3a3832;
+    border-radius: 2px;
+    color: var(--sand);
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+  }
+
+  .demo-tag:hover { border-color: var(--blush); color: var(--blush); }
+
+  .code-input {
+    flex: 1;
+    font-family: var(--mono);
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: #242220;
+    color: var(--off-white);
+    border: none;
+    outline: none;
+    padding: 1rem 1.25rem;
+  }
+
+  .code-input::placeholder { color: #3a3832; }
+
+  .code-submit {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    background: var(--blush);
+    color: var(--off-white);
+    border: none;
+    padding: 0 1.5rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .code-submit:hover { background: #b8426a; }
+
+  .code-hint {
+    font-size: 0.75rem;
+    color: #4a4844;
+    margin-top: 0.75rem;
+    font-style: italic;
+  }
+
+  /* HOW IT WORKS */
+  .how-section {
+    padding: 8rem 5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--blush);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 4rem;
+    max-width: 18ch;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .step {
+    background: var(--cream);
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .step:hover { background: var(--blush-light); }
+
+  .step-num {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--blush);
+    margin-bottom: 1.5rem;
+  }
+
+  .step-icon {
+    font-size: 2rem;
+    margin-bottom: 1.25rem;
+    display: block;
+    line-height: 1;
+  }
+
+  .step h3 {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .step p {
+    font-size: 0.875rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* MANIFESTO */
+  .manifesto {
+    background: var(--blush);
+    padding: 8rem 5rem;
+    text-align: center;
+  }
+
+  .manifesto-text {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.2;
+    color: var(--off-white);
+    max-width: 22ch;
+    margin: 0 auto 2rem;
+  }
+
+  .manifesto-sub {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(247,243,238,0.7);
+    max-width: 40ch;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+  }
+
+  /* WAITLIST */
+  .waitlist {
+    padding: 8rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .waitlist-left h2 {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .waitlist-left p {
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+
+  .waitlist-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .waitlist-input {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    padding: 0.9rem 1.25rem;
+    border: 1px solid var(--cream);
+    border-radius: 2px;
+    background: var(--off-white);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .waitlist-input:focus { border-color: var(--blush); }
+  .waitlist-input::placeholder { color: var(--sand); }
+
+  .waitlist-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--cream);
+    padding: 2rem 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    color: var(--ink);
+  }
+
+  .footer-tagline {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--blush); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 6rem 1.5rem 3rem; }
+    .hero-right { min-height: 60vw; }
+    .lookup-section { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 2rem; }
+    .how-section { padding: 5rem 1.5rem; }
+    .steps { grid-template-columns: 1fr; }
+    .manifesto { padding: 5rem 1.5rem; }
+    .waitlist { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 2.5rem; }
+    footer { flex-direction: column; gap: 1rem; padding: 2rem 1.5rem; text-align: center; }
+  }
+</style>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1814;
+    --off-white: #f7f3ee;
+    --cream: #ede8e0;
+    --blush: #d4537e;
+    --blush-light: #f5dce6;
+    --sand: #c8b89a;
+    --muted: #8a847a;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--off-white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    background: var(--off-white);
+    border-bottom: 1px solid var(--cream);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-back {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-back:hover { color: var(--ink); }
+  .nav-back::before { content: '←'; }
+
+  /* MAIN LAYOUT */
+  .page {
+    min-height: 100vh;
+    padding-top: 5rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* LOOKUP HERO */
+  .lookup-hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5rem 1.5rem 3rem;
+    text-align: center;
+    transition: all 0.5s ease;
+  }
+
+  .lookup-hero.has-result {
+    padding-top: 3rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--blush);
+    margin-bottom: 1.25rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.1s forwards;
+  }
+
+  .lookup-title {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+
+  .lookup-title em { font-style: italic; color: var(--blush); }
+
+  .lookup-sub {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    max-width: 38ch;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.3s forwards;
+  }
+
+  /* CODE INPUT */
+  .code-entry {
+    width: 100%;
+    max-width: 520px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.4s forwards;
+  }
+
+  .input-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+    text-align: left;
+    display: block;
+  }
+
+  .input-row {
+    display: flex;
+    border: 1.5px solid var(--cream);
+    border-radius: 3px;
+    overflow: hidden;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .input-row:focus-within {
+    border-color: var(--blush);
+    box-shadow: 0 0 0 3px var(--blush-light);
+  }
+
+  .code-field {
+    flex: 1;
+    font-family: var(--mono);
+    font-size: 1.6rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--ink);
+    border: none;
+    outline: none;
+    padding: 0.9rem 1.25rem;
+  }
+
+  .code-field::placeholder { color: var(--cream); }
+
+  .find-btn {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    background: var(--blush);
+    color: var(--off-white);
+    border: none;
+    padding: 0 1.75rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+
+  .find-btn:hover { background: #b8426a; }
+  .find-btn:active { transform: scale(0.98); }
+
+  .char-indicators {
+    display: flex;
+    gap: 6px;
+    margin-top: 0.75rem;
+    justify-content: flex-start;
+  }
+
+  .char-dot {
+    width: 28px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--cream);
+    transition: background 0.15s;
+  }
+
+  .char-dot.filled { background: var(--blush); }
+
+  .input-hint {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.6rem;
+    font-style: italic;
+    text-align: left;
+  }
+
+  /* STATES */
+  .state-panel {
+    width: 100%;
+    max-width: 520px;
+    margin-top: 2rem;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.4s, transform 0.4s;
+    pointer-events: none;
+  }
+
+  .state-panel.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  /* LOADING STATE */
+  .loading-state {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--cream);
+    border-radius: 3px;
+  }
+
+  .spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--sand);
+    border-top-color: var(--blush);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    flex-shrink: 0;
+  }
+
+  .loading-text {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* NOT FOUND STATE */
+  .notfound-state {
+    padding: 1.5rem;
+    background: #fff;
+    border: 1.5px solid var(--cream);
+    border-radius: 3px;
+    text-align: left;
+  }
+
+  .notfound-state .err-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .notfound-state h3 {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+
+  .notfound-state p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* PROFILE CARD STATE */
+  .profile-card {
+    background: #fff;
+    border: 1.5px solid var(--cream);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .profile-card-top {
+    background: var(--ink);
+    padding: 2rem 1.75rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .profile-code-display {
+    font-family: var(--mono);
+    font-size: 2.8rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.05em;
+  }
+
+  .profile-code-display span { color: var(--blush); }
+
+  .profile-badge {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--sand);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  .profile-card-body {
+    padding: 1.75rem;
+  }
+
+  .profile-name {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+
+  .profile-bio {
+    font-size: 0.875rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+  }
+
+  .socials-label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    color: var(--sand);
+    margin-bottom: 0.75rem;
+  }
+
+  .socials-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .social-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.9rem;
+    background: var(--off-white);
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+
+  .social-row:hover { background: var(--blush-light); }
+
+  .social-platform {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  .social-handle {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .social-arrow {
+    font-size: 0.8rem;
+    color: var(--blush);
+  }
+
+  .profile-footer {
+    border-top: 1px solid var(--cream);
+    padding: 1rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .profile-footer-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .report-link {
+    font-size: 0.72rem;
+    color: var(--sand);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  .report-link:hover { color: var(--muted); }
+
+  /* RECENT SEARCHES */
+  .recent-section {
+    width: 100%;
+    max-width: 520px;
+    margin-top: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.55s forwards;
+  }
+
+  .recent-label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    color: var(--sand);
+    margin-bottom: 0.75rem;
+  }
+
+  .recent-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .recent-tag {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    padding: 0.35rem 0.85rem;
+    background: var(--cream);
+    border-radius: 2px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    border: none;
+  }
+
+  .recent-tag:hover { background: var(--blush-light); color: var(--blush); }
+
+  /* HOW SECTION */
+  .how-strip {
+    background: var(--cream);
+    padding: 3rem 2.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-top: auto;
+  }
+
+  .how-item {
+    text-align: center;
+    padding: 0 2.5rem;
+    border-right: 1px solid #ddd8d0;
+    max-width: 220px;
+  }
+
+  .how-item:last-child { border-right: none; }
+
+  .how-num {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    color: var(--blush);
+    margin-bottom: 0.5rem;
+  }
+
+  .how-text {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--cream);
+    padding: 1.5rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    color: var(--ink);
+  }
+
+  .footer-tagline {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.5rem; }
+    .lookup-hero { padding: 4rem 1.25rem 2rem; }
+    .how-strip { flex-direction: column; align-items: center; gap: 1.5rem; }
+    .how-item { border-right: none; border-bottom: 1px solid #ddd8d0; padding: 0 0 1.5rem; }
+    .how-item:last-child { border-bottom: none; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1814;
+    --off-white: #f7f3ee;
+    --cream: #ede8e0;
+    --blush: #d4537e;
+    --blush-light: #f5dce6;
+    --sand: #c8b89a;
+    --muted: #8a847a;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--off-white);
+    color: var(--ink);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    background: var(--off-white);
+    border-bottom: 1px solid var(--cream);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-step-info {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    position: fixed;
+    top: 65px; left: 0; right: 0;
+    z-index: 99;
+    height: 3px;
+    background: var(--cream);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--blush);
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* MAIN */
+  .page {
+    min-height: 100vh;
+    padding-top: 5.5rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* STEPS WRAPPER */
+  .steps-wrapper {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .step {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 3rem 1.5rem 6rem;
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.4s, transform 0.4s;
+    pointer-events: none;
+    overflow-y: auto;
+  }
+
+  .step.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+    position: relative;
+  }
+
+  .step.exit {
+    opacity: 0;
+    transform: translateX(-40px);
+    pointer-events: none;
+  }
+
+  .step-inner {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  /* STEP HEADER */
+  .step-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--blush);
+    margin-bottom: 0.75rem;
+  }
+
+  .step-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+
+  .step-title em { font-style: italic; color: var(--blush); }
+
+  .step-sub {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  /* CODE REVEAL */
+  .code-reveal-card {
+    background: var(--ink);
+    border-radius: 4px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .code-big {
+    font-family: var(--mono);
+    font-size: 2.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--off-white);
+    line-height: 1;
+  }
+
+  .code-big span { color: var(--blush); }
+
+  .code-meta {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    line-height: 2;
+  }
+
+  /* FORM ELEMENTS */
+  .field {
+    margin-bottom: 1.25rem;
+  }
+
+  .field label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .field input, .field textarea, .field select {
+    width: 100%;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 400;
+    padding: 0.85rem 1rem;
+    border: 1.5px solid var(--cream);
+    border-radius: 3px;
+    background: #fff;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .field input:focus, .field textarea:focus, .field select:focus {
+    border-color: var(--blush);
+  }
+
+  .field input::placeholder, .field textarea::placeholder { color: var(--sand); }
+
+  .field textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+
+  .field-hint {
+    font-size: 0.75rem;
+    color: var(--sand);
+    margin-top: 0.4rem;
+    font-style: italic;
+  }
+
+  /* SOCIAL PLATFORMS */
+  .platforms-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+  }
+
+  .platform-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--cream);
+    border-radius: 3px;
+    cursor: pointer;
+    background: #fff;
+    transition: border-color 0.2s, background 0.2s;
+    user-select: none;
+  }
+
+  .platform-toggle:hover { border-color: var(--sand); }
+
+  .platform-toggle.selected {
+    border-color: var(--blush);
+    background: var(--blush-light);
+  }
+
+  .platform-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .platform-name {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+  }
+
+  .platform-check {
+    margin-left: auto;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid var(--cream);
+    transition: background 0.2s, border-color 0.2s;
+    flex-shrink: 0;
+  }
+
+  .platform-toggle.selected .platform-check {
+    background: var(--blush);
+    border-color: var(--blush);
+  }
+
+  /* SOCIAL HANDLE INPUTS */
+  .social-inputs { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; }
+
+  .social-input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    border: 1.5px solid var(--cream);
+    border-radius: 3px;
+    background: #fff;
+    transition: border-color 0.2s;
+  }
+
+  .social-input-row:focus-within { border-color: var(--blush); }
+
+  .social-input-platform {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    min-width: 80px;
+    flex-shrink: 0;
+  }
+
+  .social-input-row input {
+    flex: 1;
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    padding: 0;
+  }
+
+  .social-input-row input::placeholder { color: var(--cream); }
+
+  /* PRIVACY TOGGLES */
+  .privacy-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.5rem; }
+
+  .privacy-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border: 1.5px solid var(--cream);
+    border-radius: 3px;
+    cursor: pointer;
+    background: #fff;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .privacy-option:hover { border-color: var(--sand); }
+  .privacy-option.selected { border-color: var(--blush); background: var(--blush-light); }
+
+  .privacy-radio {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--cream);
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: border-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .privacy-option.selected .privacy-radio { border-color: var(--blush); }
+
+  .privacy-radio-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blush);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .privacy-option.selected .privacy-radio-dot { opacity: 1; }
+
+  .privacy-label { font-size: 0.9rem; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+  .privacy-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.5; font-weight: 300; }
+
+  /* PREVIEW CARD */
+  .preview-card {
+    background: var(--ink);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+
+  .preview-top {
+    background: #242220;
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .preview-code {
+    font-family: var(--mono);
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--off-white);
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+
+  .preview-code span { color: var(--blush); }
+
+  .preview-badge {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  .preview-body { padding: 1.25rem 1.5rem; background: var(--off-white); }
+  .preview-name { font-family: var(--serif); font-size: 1.5rem; color: var(--ink); margin-bottom: 0.25rem; }
+  .preview-bio { font-size: 0.85rem; font-weight: 300; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+
+  .preview-socials { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .preview-social-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem;
+    background: var(--cream);
+    border-radius: 2px;
+  }
+
+  .preview-platform { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.1em; color: var(--muted); }
+  .preview-handle { font-size: 0.85rem; font-weight: 500; color: var(--ink); }
+  .preview-arrow { font-size: 0.8rem; color: var(--blush); }
+
+  /* BOTTOM BAR */
+  .bottom-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--off-white);
+    border-top: 1px solid var(--cream);
+    padding: 1rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+  }
+
+  .btn-back {
+    font-size: 0.85rem;
+    color: var(--muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.2s;
+    font-family: var(--sans);
+  }
+
+  .btn-back:hover { color: var(--ink); }
+  .btn-back::before { content: '←'; }
+
+  .btn-next {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    background: var(--blush);
+    color: var(--off-white);
+    padding: 0.85rem 2.25rem;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-next:hover { background: var(--ink); transform: translateY(-1px); }
+  .btn-next:active { transform: scale(0.98); }
+
+  /* SUCCESS */
+  .success-wrap {
+    text-align: center;
+    padding: 2rem 0;
+  }
+
+  .success-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--blush-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 1.5rem;
+  }
+
+  .confetti-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 1.5rem;
+  }
+
+  .confetti-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: confettiBounce 0.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes confettiBounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-8px); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--cream); margin: 1.5rem 0; }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.25rem; }
+    .bottom-bar { padding: 1rem 1.25rem; }
+    .platforms-grid { grid-template-columns: 1fr; }
+    .step { padding: 2rem 1.25rem 7rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="page-home" class="page-section active">
+<!-- NAV -->
+<nav>
+  <a href="file:///C:/Users/thoma/Downloads/index_2.html#" class="nav-logo">STITCH</a>
+  <ul class="nav-links">
+    <li><a href="file:///C:/Users/thoma/Downloads/index_2.html#how">How it works</a></li>
+    <li><a href="file:///C:/Users/thoma/Downloads/index_2.html#waitlist">Get early access</a></li>
+    <li><a href="file:///C:/Users/thoma/Downloads/index_2.html#" onclick="showPage(&#39;setup&#39;); return false;">Set up profile</a></li>
+    <li><a href="file:///C:/Users/thoma/Downloads/index_2.html#" onclick="showPage(&#39;shop&#39;); return false;">Shop</a></li>
+    <li><a href="file:///C:/Users/thoma/Downloads/index_2.html#" onclick="showPage(&#39;about&#39;); return false;">About</a></li>
+    <li><a href="file:///C:/Users/thoma/Downloads/index_2.html#" onclick="showPage(&#39;lookup&#39;); return false;" class="nav-cta">Find someone</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Wearable social discovery</p>
+    <h1 class="hero-title">
+      You saw them.<br>
+      They were <em>real.</em><br>
+      Find them.
+    </h1>
+    <p class="hero-sub">
+      STITCH is the clothing brand where every piece comes with a unique code. Spot someone, search the code, connect for real — no filters, no fake profiles, no catfishing.
+    </p>
+    <div class="hero-actions">
+      <a href="file:///C:/Users/thoma/Downloads/index_2.html#waitlist" class="btn-primary">Join the waitlist</a>
+      <a href="file:///C:/Users/thoma/Downloads/index_2.html#how" class="btn-ghost">See how it works</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="tee-wrapper">
+      <svg width="320" height="380" viewBox="0 0 320 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- tee shape -->
+        <path d="M60 44 L0 110 L55 128 L55 350 L265 350 L265 128 L320 110 L260 44 L210 70 Q160 90 110 70 Z" fill="#f7f3ee" stroke="#e0dbd4" stroke-width="1.5"></path>
+        <!-- stacked code — big back print feel on front -->
+        <text x="160" y="175" text-anchor="middle" font-family="&#39;DM Mono&#39;, monospace" font-size="62" font-weight="500" fill="#1a1814" letter-spacing="6">XK</text>
+        <text x="160" y="243" text-anchor="middle" font-family="&#39;DM Mono&#39;, monospace" font-size="62" font-weight="500" fill="#1a1814" letter-spacing="6">9M</text>
+        <text x="160" y="311" text-anchor="middle" font-family="&#39;DM Mono&#39;, monospace" font-size="62" font-weight="500" fill="#d4537e" letter-spacing="6">2P</text>
+        <!-- brand label -->
+        <text x="160" y="138" text-anchor="middle" font-family="&#39;DM Mono&#39;, monospace" font-size="9" fill="#c8b89a" letter-spacing="5">STITCH</text>
+        <!-- url hint at bottom -->
+        <text x="160" y="336" text-anchor="middle" font-family="&#39;DM Mono&#39;, monospace" font-size="7" fill="#c8b89a" letter-spacing="3">STITCH.CO</text>
+      </svg>
+    </div>
+    <div class="tee-tag">
+      Drop 001<br>
+      Off-white / ink / blush<br>
+      Heavyweight cotton
+    </div>
+    <div class="floating-code">
+      Every code is unique.<br>No two garments alike.
+    </div>
+  </div>
+</section>
+
+<!-- CODE LOOKUP -->
+<section class="lookup-section" id="lookup">
+  <div class="lookup-left">
+    <p class="section-label" style="color: var(--sand);">The mechanic</p>
+    <h2>Spotted someone?<br>Enter their <em>code.</em></h2>
+    <p>Every STITCH garment has a unique code worn right on it. Type it in here and we'll take you straight to their profile — their socials, their vibe, their way to say hello.</p>
+    <div style="margin-top:1.5rem;">
+      <p style="font-family:var(--mono); font-size:0.6rem; letter-spacing:0.18em; color:#3a3832; margin-bottom:0.6rem;">Try a demo code</p>
+      <div class="demo-codes">
+        <button class="demo-tag" onclick="tryCode(&#39;XK9M2P&#39;)">XK9M2P</button>
+        <button class="demo-tag" onclick="tryCode(&#39;TR5S8L&#39;)">TR5S8L</button>
+        <button class="demo-tag" onclick="tryCode(&#39;AB2X0C&#39;)">AB2X0C</button>
+        <button class="demo-tag" onclick="tryCode(&#39;ZZ0000&#39;)">ZZ0000</button>
+      </div>
+    </div>
+  </div>
+  <div class="lookup-form">
+    <p class="code-input-label">Enter the code from their garment</p>
+    <div class="code-input-wrap">
+      <input class="code-input" type="text" maxlength="6" placeholder="XK9M2P" id="codeInput" oninput="onCodeType()" autocomplete="off" spellcheck="false">
+      <button class="code-submit" onclick="doLookup()">FIND →</button>
+    </div>
+    <div class="char-dots">
+      <div class="char-dot" id="cd0"></div>
+      <div class="char-dot" id="cd1"></div>
+      <div class="char-dot" id="cd2"></div>
+      <div class="char-dot" id="cd3"></div>
+      <div class="char-dot" id="cd4"></div>
+      <div class="char-dot" id="cd5"></div>
+    </div>
+    <p style="color:#3a3832; margin-top:0.5rem; font-style:italic; font-size:0.75rem; font-family:var(--mono);">The code is printed bold on the back of every STITCH piece.</p>
+
+    <div class="state-panel" id="loadingPanel">
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <span class="loading-text" id="loadingText">Searching...</span>
+      </div>
+    </div>
+
+    <div class="state-panel" id="notFoundPanel">
+      <div class="notfound-state">
+        <p class="err-label">No result</p>
+        <h4>Code not found.</h4>
+        <p>Double-check all 6 characters. New pieces may take 24 hours to activate.</p>
+      </div>
+    </div>
+
+    <div class="state-panel" id="profilePanel">
+      <div class="profile-card">
+        <div class="profile-card-top">
+          <div class="profile-code-display" id="resultCode">XK9M<span>2P</span></div>
+          <div class="profile-badge" id="resultBadge">STITCH MEMBER<br>Drop 001 · Off-white</div>
+        </div>
+        <div class="profile-card-body">
+          <h2 class="profile-name" id="resultName">Maya R.</h2>
+          <p class="profile-bio" id="resultBio">Architect. Based in London.</p>
+          <p class="socials-label">Find me on</p>
+          <div class="socials-grid" id="socialsGrid"></div>
+        </div>
+        <div class="profile-footer">
+          <span class="profile-footer-note">This person chose what to share.</span>
+          <a href="file:///C:/Users/thoma/Downloads/index_2.html#" class="report-link">Report profile</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <p class="section-label">How it works</p>
+  <h2 class="section-title">Three steps to a real connection.</h2>
+  <div class="steps">
+    <div class="step">
+      <p class="step-num">01</p>
+      <span class="step-icon">👕</span>
+      <h3>Wear your piece</h3>
+      <p>Every STITCH garment comes with your personal code — permanently printed, bold, and impossible to miss. Your code is yours forever.</p>
+    </div>
+    <div class="step">
+      <p class="step-num">02</p>
+      <span class="step-icon">👀</span>
+      <h3>Someone spots you</h3>
+      <p>They see the code. They're intrigued. They go to stitch.co and type it in. No awkward conversation required — the clothes do the talking.</p>
+    </div>
+    <div class="step">
+      <p class="step-num">03</p>
+      <span class="step-icon">✦</span>
+      <h3>Connect for real</h3>
+      <p>Your profile shows your social handles — nothing more, nothing less. They reach out on their terms. You decide what happens next.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <p class="manifesto-text">Romance isn't dead. People just forgot how to start.</p>
+  <p class="manifesto-sub">No AI photos. No decade-old selfies. No catfishing. When someone finds you through STITCH, they already saw the real you — out in the world, living your life.</p>
+  <a href="file:///C:/Users/thoma/Downloads/index_2.html#waitlist" class="btn-primary" style="background: var(--off-white); color: var(--blush);">No filter needed</a>
+</section>
+
+<!-- WAITLIST -->
+<section class="waitlist" id="waitlist">
+  <div class="waitlist-left">
+    <p class="section-label">Early access</p>
+    <h2>Be first in the drop.</h2>
+    <p>Drop 001 is limited. Waitlist members get first access, a say in the colourways, and a lower price than public launch. Leave your email and we'll find you when it's ready.</p>
+  </div>
+  <div class="waitlist-form">
+    <input class="waitlist-input" type="text" placeholder="Your name">
+    <input class="waitlist-input" type="email" placeholder="Your email" id="emailInput">
+    <button class="btn-primary" onclick="handleWaitlist()" style="text-align:center;">Reserve my spot</button>
+    <p class="waitlist-note">No spam. Just one email when the drop goes live.</p>
+    <div id="waitlist-confirm" style="font-family:&#39;DM Mono&#39;,monospace; font-size:0.8rem; color: var(--blush); min-height:1.2rem; margin-top:0.25rem;"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">STITCH</span>
+  <span class="footer-tagline">No filter needed.</span>
+  <ul class="footer-links">
+    <li><a href="file:///C:/Users/thoma/Downloads/index_2.html#">Instagram</a></li>
+    <li><a href="file:///C:/Users/thoma/Downloads/index_2.html#">TikTok</a></li>
+    <li><a href="file:///C:/Users/thoma/Downloads/index_2.html#">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  var DEMO_PROFILES = {
+    'XK9M2P': {
+      name: 'Maya R.',
+      bio: 'Architect. Based in London. Loves record shops, early mornings, and good coffee. Usually found somewhere interesting.',
+      drop: 'Drop 001 · Off-white',
+      socials: [
+        { platform: 'INSTAGRAM', handle: '@maya.builds' },
+        { platform: 'TIKTOK', handle: '@mayabuilds' },
+        { platform: 'SPOTIFY', handle: 'mayar_music' }
+      ]
+    },
+    'TR5S8L': {
+      name: 'Jordan K.',
+      bio: 'Filmmaker & photographer. Shooting mostly on film. Based in Manchester, often elsewhere.',
+      drop: 'Drop 001 · Ink',
+      socials: [
+        { platform: 'INSTAGRAM', handle: '@jordan.frames' },
+        { platform: 'VSCO', handle: 'jordankfilm' }
+      ]
+    },
+    'AB2X0C': {
+      name: 'Sofia M.',
+      bio: 'Graphic designer. Interested in type, space, and things that are quietly beautiful.',
+      drop: 'Drop 001 · Blush',
+      socials: [
+        { platform: 'INSTAGRAM', handle: '@sofiamakers' },
+        { platform: 'TWITTER', handle: '@sofia_m_' },
+        { platform: 'LINKEDIN', handle: 'sofia-m-design' }
+      ]
+    }
+  };
+
+  function onCodeType() {
+    var val = document.getElementById('codeInput').value.toUpperCase();
+    document.getElementById('codeInput').value = val;
+    for (var i = 0; i < 6; i++) {
+      document.getElementById('cd' + i).classList.toggle('filled', i < val.length);
+    }
+    hideAllPanels();
+  }
+
+  function tryCode(code) {
+    document.getElementById('codeInput').value = code;
+    onCodeType();
+    setTimeout(doLookup, 80);
+  }
+
+  function hideAllPanels() {
+    ['loadingPanel','notFoundPanel','profilePanel'].forEach(function(id) {
+      document.getElementById(id).classList.remove('visible');
+    });
+  }
+
+  function showPanel(id) {
+    hideAllPanels();
+    setTimeout(function() { document.getElementById(id).classList.add('visible'); }, 30);
+  }
+
+  function doLookup() {
+    var code = document.getElementById('codeInput').value.trim().toUpperCase();
+    if (code.length < 6) { document.getElementById('codeInput').focus(); return; }
+    document.getElementById('loadingText').textContent = 'Searching for ' + code + '...';
+    showPanel('loadingPanel');
+    setTimeout(function() {
+      var profile = DEMO_PROFILES[code];
+      if (profile) { renderProfile(code, profile); showPanel('profilePanel'); }
+      else { showPanel('notFoundPanel'); }
+    }, 900);
+  }
+
+  function renderProfile(code, profile) {
+    var last2 = code.slice(-2), first4 = code.slice(0, 4);
+    document.getElementById('resultCode').innerHTML = first4 + '<span>' + last2 + '</span>';
+    document.getElementById('resultName').textContent = profile.name;
+    document.getElementById('resultBio').textContent = profile.bio;
+    document.getElementById('resultBadge').innerHTML = 'STITCH MEMBER<br/>' + profile.drop;
+    var grid = document.getElementById('socialsGrid');
+    grid.innerHTML = '';
+    profile.socials.forEach(function(s) {
+      var row = document.createElement('div');
+      row.className = 'social-row';
+      row.innerHTML = '<span class="social-platform">' + s.platform + '</span><span class="social-handle">' + s.handle + '</span><span class="social-arrow">→</span>';
+      grid.appendChild(row);
+    });
+  }
+
+  document.getElementById('codeInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doLookup();
+  });
+
+  function handleWaitlist() {
+    var email = document.getElementById('emailInput').value.trim();
+    var confirm = document.getElementById('waitlist-confirm');
+    if (!email || !email.includes('@')) {
+      confirm.style.color = '#8a847a';
+      confirm.textContent = 'Please enter a valid email.';
+      return;
+    }
+    confirm.style.color = '#d4537e';
+    confirm.textContent = '❖ You are on the list. We will find you when the drop goes live.';
+    document.getElementById('emailInput').value = '';
+  }
+</script>
+</div>
+
+<div id="page-lookup" class="page-section">
+<nav>
+  <a href="file:///C:/Users/thoma/Downloads/index_2.html#" onclick="showPage(&#39;home&#39;); return false;" class="nav-logo">STITCH</a>
+  <a href="file:///C:/Users/thoma/Downloads/index_2.html#" onclick="showPage(&#39;home&#39;); return false;" class="nav-back">Back to home</a>
+
+</nav>
+
+<div class="page">
+  <div class="lookup-hero" id="lookupHero">
+    <p class="eyebrow">Code lookup</p>
+    <h1 class="lookup-title">You saw someone.<br>Find them <em>here.</em></h1>
+    <p class="lookup-sub">Enter the 6-character code from the back of their STITCH garment. We'll take you straight to their profile.</p>
+
+    <div class="code-entry">
+      <span class="input-label">Their code</span>
+      <div class="input-row">
+        <input class="code-field" type="text" maxlength="6" placeholder="XK9M2P" id="codeField" autocomplete="off" spellcheck="false" oninput="onType()">
+        <button class="find-btn" id="findBtn" onclick="doSearch()">FIND →</button>
+      </div>
+      <div class="char-indicators" id="charDots">
+        <div class="char-dot" id="d0"></div>
+        <div class="char-dot" id="d1"></div>
+        <div class="char-dot" id="d2"></div>
+        <div class="char-dot" id="d3"></div>
+        <div class="char-dot" id="d4"></div>
+        <div class="char-dot" id="d5"></div>
+      </div>
+      <p class="input-hint">The code is printed bold on the back of every STITCH piece.</p>
+    </div>
+
+    <!-- LOADING -->
+    <div class="state-panel" id="loadingPanel">
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <span class="loading-text" id="loadingText">Searching for XK9M2P...</span>
+      </div>
+    </div>
+
+    <!-- NOT FOUND -->
+    <div class="state-panel" id="notFoundPanel">
+      <div class="notfound-state">
+        <p class="err-label">No result</p>
+        <h3>Code not found.</h3>
+        <p>Double-check the code on their garment — all 6 characters, no spaces. Codes are assigned when garments are purchased, so new pieces may take 24 hours to activate.</p>
+      </div>
+    </div>
+
+    <!-- PROFILE RESULT -->
+    <div class="state-panel" id="profilePanel">
+      <div class="profile-card">
+        <div class="profile-card-top">
+          <div class="profile-code-display" id="resultCode">XK9M<span>2P</span></div>
+          <div class="profile-badge">
+            STITCH MEMBER<br>
+            Drop 001 · Off-white
+          </div>
+        </div>
+        <div class="profile-card-body">
+          <h2 class="profile-name" id="resultName">Maya R.</h2>
+          <p class="profile-bio" id="resultBio">Architect. Based in London. Loves record shops, early mornings, and good coffee. Usually found somewhere interesting.</p>
+          <p class="socials-label">Find me on</p>
+          <div class="socials-grid" id="socialsGrid"></div>
+        </div>
+        <div class="profile-footer">
+          <span class="profile-footer-note">This person chose what to share.</span>
+          <a href="file:///C:/Users/thoma/Downloads/index_2.html#" class="report-link" onclick="alert(&#39;Report flow coming soon.&#39;)">Report this profile</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECENT SEARCHES -->
+    <div class="recent-section" id="recentSection">
+      <p class="recent-label">Try a demo code</p>
+      <div class="recent-tags">
+        <button class="recent-tag" onclick="tryCode(&#39;XK9M2P&#39;)">XK9M2P</button>
+        <button class="recent-tag" onclick="tryCode(&#39;TR5S8L&#39;)">TR5S8L</button>
+        <button class="recent-tag" onclick="tryCode(&#39;AB2X0C&#39;)">AB2X0C</button>
+        <button class="recent-tag" onclick="tryCode(&#39;ZZ0000&#39;)">ZZ0000</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS STRIP -->
+  <div class="how-strip">
+    <div class="how-item">
+      <p class="how-num">01</p>
+      <p class="how-text">See a STITCH piece on someone out in the world</p>
+    </div>
+    <div class="how-item">
+      <p class="how-num">02</p>
+      <p class="how-text">Note the 6-character code printed bold on the back</p>
+    </div>
+    <div class="how-item">
+      <p class="how-num">03</p>
+      <p class="how-text">Enter it here — their profile does the rest</p>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-logo">STITCH</span>
+    <span class="footer-tagline">No filter needed.</span>
+  </footer>
+</div>
+
+<script>
+  var DEMO_PROFILES = {
+    'XK9M2P': {
+      name: 'Maya R.',
+      bio: 'Architect. Based in London. Loves record shops, early mornings, and good coffee. Usually found somewhere interesting.',
+      drop: 'Drop 001 · Off-white',
+      socials: [
+        { platform: 'INSTAGRAM', handle: '@maya.builds' },
+        { platform: 'TIKTOK', handle: '@mayabuilds' },
+        { platform: 'SPOTIFY', handle: 'mayar_music' }
+      ]
+    },
+    'TR5S8L': {
+      name: 'Jordan K.',
+      bio: 'Filmmaker & photographer. Shooting mostly on film. Based in Manchester, often elsewhere.',
+      drop: 'Drop 001 · Ink',
+      socials: [
+        { platform: 'INSTAGRAM', handle: '@jordan.frames' },
+        { platform: 'VSCO', handle: 'jordankfilm' }
+      ]
+    },
+    'AB2X0C': {
+      name: 'Sofia M.',
+      bio: 'Graphic designer. Interested in type, space, and things that are quietly beautiful.',
+      drop: 'Drop 001 · Blush',
+      socials: [
+        { platform: 'INSTAGRAM', handle: '@sofiamakers' },
+        { platform: 'TWITTER', handle: '@sofia_m_' },
+        { platform: 'LINKEDIN', handle: 'sofia-m-design' }
+      ]
+    }
+  };
+
+  function onType() {
+    var val = document.getElementById('codeField').value.toUpperCase();
+    document.getElementById('codeField').value = val;
+    for (var i = 0; i < 6; i++) {
+      var dot = document.getElementById('d' + i);
+      dot.classList.toggle('filled', i < val.length);
+    }
+    hideAllPanels();
+  }
+
+  function tryCode(code) {
+    document.getElementById('codeField').value = code;
+    onType();
+    setTimeout(doSearch, 80);
+  }
+
+  function hideAllPanels() {
+    ['loadingPanel','notFoundPanel','profilePanel'].forEach(function(id) {
+      document.getElementById(id).classList.remove('visible');
+    });
+  }
+
+  function showPanel(id) {
+    hideAllPanels();
+    setTimeout(function() {
+      document.getElementById(id).classList.add('visible');
+    }, 30);
+  }
+
+  function doSearch() {
+    var code = document.getElementById('codeField').value.trim().toUpperCase();
+    if (code.length < 6) {
+      document.getElementById('codeField').focus();
+      for (var i = 0; i < 6; i++) {
+        document.getElementById('d' + i).classList.toggle('filled', i < code.length);
+      }
+      return;
+    }
+
+    document.getElementById('loadingText').textContent = 'Searching for ' + code + '...';
+    showPanel('loadingPanel');
+    document.getElementById('recentSection').style.display = 'none';
+
+    setTimeout(function() {
+      var profile = DEMO_PROFILES[code];
+      if (profile) {
+        renderProfile(code, profile);
+        showPanel('profilePanel');
+      } else {
+        showPanel('notFoundPanel');
+        document.getElementById('recentSection').style.display = 'block';
+      }
+    }, 900);
+  }
+
+  function renderProfile(code, profile) {
+    var last2 = code.slice(-2);
+    var first4 = code.slice(0, 4);
+    document.getElementById('resultCode').innerHTML = first4 + '<span>' + last2 + '</span>';
+    document.getElementById('resultName').textContent = profile.name;
+    document.getElementById('resultBio').textContent = profile.bio;
+
+    document.querySelector('.profile-badge').innerHTML = 'STITCH MEMBER<br/>' + profile.drop;
+
+    var grid = document.getElementById('socialsGrid');
+    grid.innerHTML = '';
+    profile.socials.forEach(function(s) {
+      var row = document.createElement('div');
+      row.className = 'social-row';
+      row.innerHTML =
+        '<span class="social-platform">' + s.platform + '</span>' +
+        '<span class="social-handle">' + s.handle + '</span>' +
+        '<span class="social-arrow">→</span>';
+      grid.appendChild(row);
+    });
+  }
+
+  document.getElementById('codeField').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doSearch();
+  });
+</script>
+</div>
+
+<div id="page-setup" class="page-section">
+<nav>
+  <a href="file:///C:/Users/thoma/Downloads/index_2.html#" onclick="showPage(&#39;home&#39;); return false;" class="nav-logo">STITCH</a>
+  <span class="nav-step-info" id="navStepInfo">Step 1 of 4</span>
+</nav>
+
+<div class="progress-bar">
+  <div class="progress-fill" id="progressFill" style="width: 25%;"></div>
+</div>
+
+<div class="page">
+  <div class="steps-wrapper" id="stepsWrapper">
+
+    <!-- STEP 1: CODE VERIFICATION -->
+    <div class="step active" id="step1">
+      <div class="step-inner">
+        <p class="step-eyebrow">Welcome to STITCH</p>
+        <h1 class="step-title">Enter your <em>garment code.</em></h1>
+        <p class="step-sub">This is the 6-character code printed on the back of your piece. It's yours forever — it's how people will find you.</p>
+
+        <div class="field">
+          <label>Your garment code</label>
+          <input type="text" id="garmentCode" maxlength="6" placeholder="XK9M2P" autocomplete="off" spellcheck="false" oninput="this.value=this.value.toUpperCase(); updateCodePreview()">
+        </div>
+        <p class="field-hint">Can't find it? It's printed bold on the back of your STITCH piece, below the brand name.</p>
+
+        <div class="code-reveal-card" id="codeRevealCard" style="opacity: 1;">
+          <div>
+            <div style="font-family:var(--mono); font-size:0.6rem; letter-spacing:0.2em; color:var(--muted); margin-bottom:6px;">YOUR CODE</div>
+            <div class="code-big" id="codeBigDisplay">HHH0<span>99</span></div>
+          </div>
+          <div class="code-meta">
+            STITCH MEMBER<br>
+            Drop 001<br>
+            Registered
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: BASIC INFO -->
+    <div class="step" id="step2">
+      <div class="step-inner">
+        <p class="step-eyebrow">Your profile</p>
+        <h1 class="step-title">Tell them a <em>little.</em></h1>
+        <p class="step-sub">Just enough so they know who you are. Keep it real — that's the whole point.</p>
+
+        <div class="field">
+          <label>First name (or what people call you)</label>
+          <input type="text" id="firstName" placeholder="Maya" oninput="updatePreview()">
+        </div>
+        <div class="field">
+          <label>One-line bio</label>
+          <textarea id="bio" placeholder="Architect. Based in London. Loves record shops and early mornings." oninput="updatePreview()"></textarea>
+          <p class="field-hint">Max 120 characters. Think: what would you say if someone asked what you're about?</p>
+        </div>
+        <div class="field">
+          <label>City / area (optional)</label>
+          <input type="text" id="city" placeholder="London" oninput="updatePreview()">
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: SOCIALS -->
+    <div class="step" id="step3">
+      <div class="step-inner">
+        <p class="step-eyebrow">Your socials</p>
+        <h1 class="step-title">Choose what to <em>share.</em></h1>
+        <p class="step-sub">Pick the platforms you want people to find you on. You're in control — only show what you're comfortable with.</p>
+
+        <div class="platforms-grid" id="platformsGrid">
+          <div class="platform-toggle" onclick="togglePlatform(this, &#39;INSTAGRAM&#39;)" data-platform="INSTAGRAM">
+            <div class="platform-icon" style="background:#fce4ec; color:#c2185b;">IG</div>
+            <span class="platform-name">Instagram</span>
+            <div class="platform-check"></div>
+          </div>
+          <div class="platform-toggle" onclick="togglePlatform(this, &#39;TIKTOK&#39;)" data-platform="TIKTOK">
+            <div class="platform-icon" style="background:#e8f5e9; color:#2e7d32;">TK</div>
+            <span class="platform-name">TikTok</span>
+            <div class="platform-check"></div>
+          </div>
+          <div class="platform-toggle" onclick="togglePlatform(this, &#39;TWITTER&#39;)" data-platform="TWITTER">
+            <div class="platform-icon" style="background:#e3f2fd; color:#1565c0;">TW</div>
+            <span class="platform-name">Twitter / X</span>
+            <div class="platform-check"></div>
+          </div>
+          <div class="platform-toggle" onclick="togglePlatform(this, &#39;SPOTIFY&#39;)" data-platform="SPOTIFY">
+            <div class="platform-icon" style="background:#e8f5e9; color:#1b5e20;">SP</div>
+            <span class="platform-name">Spotify</span>
+            <div class="platform-check"></div>
+          </div>
+          <div class="platform-toggle" onclick="togglePlatform(this, &#39;SNAPCHAT&#39;)" data-platform="SNAPCHAT">
+            <div class="platform-icon" style="background:#fffde7; color:#f57f17;">SC</div>
+            <span class="platform-name">Snapchat</span>
+            <div class="platform-check"></div>
+          </div>
+          <div class="platform-toggle" onclick="togglePlatform(this, &#39;LINKEDIN&#39;)" data-platform="LINKEDIN">
+            <div class="platform-icon" style="background:#e3f2fd; color:#0d47a1;">LI</div>
+            <span class="platform-name">LinkedIn</span>
+            <div class="platform-check"></div>
+          </div>
+          <div class="platform-toggle" onclick="togglePlatform(this, &#39;VSCO&#39;)" data-platform="VSCO">
+            <div class="platform-icon" style="background:#f3e5f5; color:#6a1b9a;">VS</div>
+            <span class="platform-name">VSCO</span>
+            <div class="platform-check"></div>
+          </div>
+          <div class="platform-toggle" onclick="togglePlatform(this, &#39;PINTEREST&#39;)" data-platform="PINTEREST">
+            <div class="platform-icon" style="background:#fce4ec; color:#880e4f;">PT</div>
+            <span class="platform-name">Pinterest</span>
+            <div class="platform-check"></div>
+          </div>
+        </div>
+
+        <div class="social-inputs" id="socialInputs"></div>
+      </div>
+    </div>
+
+    <!-- STEP 4: PRIVACY + PREVIEW -->
+    <div class="step" id="step4">
+      <div class="step-inner">
+        <p class="step-eyebrow">Almost there</p>
+        <h1 class="step-title">Set your <em>privacy.</em></h1>
+        <p class="step-sub">Decide who can find your profile when they enter your code.</p>
+
+        <div class="privacy-options">
+          <div class="privacy-option selected" onclick="selectPrivacy(this, &#39;public&#39;)">
+            <div class="privacy-radio"><div class="privacy-radio-dot"></div></div>
+            <div>
+              <div class="privacy-label">Anyone with the code</div>
+              <div class="privacy-desc">Anyone who spots your garment and enters the code can find your profile. This is the STITCH experience.</div>
+            </div>
+          </div>
+          <div class="privacy-option" onclick="selectPrivacy(this, &#39;stitch-only&#39;)">
+            <div class="privacy-radio"><div class="privacy-radio-dot"></div></div>
+            <div>
+              <div class="privacy-label">STITCH members only</div>
+              <div class="privacy-desc">Only people who also own a STITCH garment can find your profile.</div>
+            </div>
+          </div>
+          <div class="privacy-option" onclick="selectPrivacy(this, &#39;off&#39;)">
+            <div class="privacy-radio"><div class="privacy-radio-dot"></div></div>
+            <div>
+              <div class="privacy-label">Profile off</div>
+              <div class="privacy-desc">Your code is registered but your profile is hidden. You can turn it on anytime.</div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <p style="font-family:var(--mono); font-size:0.65rem; letter-spacing:0.18em; color:var(--muted); margin-bottom:0.75rem;">Profile preview</p>
+        <div class="preview-card">
+          <div class="preview-top">
+            <div class="preview-code" id="previewCode">XK9M<span>2P</span></div>
+            <div class="preview-badge">STITCH MEMBER<br>Drop 001</div>
+          </div>
+          <div class="preview-body">
+            <div class="preview-name" id="previewName">Your name</div>
+            <div class="preview-bio" id="previewBio">Your bio will appear here.</div>
+            <div class="preview-socials" id="previewSocials">
+              <div class="preview-social-row" style="opacity:0.3;">
+                <span class="preview-platform">INSTAGRAM</span>
+                <span class="preview-handle">@yourhandle</span>
+                <span class="preview-arrow">→</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5: SUCCESS -->
+    <div class="step" id="step5">
+      <div class="step-inner">
+        <div class="success-wrap">
+          <div class="confetti-row">
+            <div class="confetti-dot" style="background:#d4537e; animation-delay:0s;"></div>
+            <div class="confetti-dot" style="background:#c8b89a; animation-delay:0.1s;"></div>
+            <div class="confetti-dot" style="background:#1a1814; animation-delay:0.2s;"></div>
+            <div class="confetti-dot" style="background:#d4537e; animation-delay:0.3s;"></div>
+            <div class="confetti-dot" style="background:#c8b89a; animation-delay:0.15s;"></div>
+          </div>
+
+          <p class="step-eyebrow" style="text-align:center;">You're live</p>
+          <h1 class="step-title" style="text-align:center; margin-bottom:0.75rem;">Profile <em>activated.</em></h1>
+          <p class="step-sub" style="text-align:center; margin:0 auto 2rem; max-width:36ch;">Your code is now live. The next time someone spots your STITCH piece and enters the code, they'll find you.</p>
+
+          <div class="preview-card" style="margin-bottom:1.5rem;">
+            <div class="preview-top">
+              <div class="preview-code" id="successCode">XK9M<span>2P</span></div>
+              <div class="preview-badge">STITCH MEMBER<br>Drop 001</div>
+            </div>
+            <div class="preview-body">
+              <div class="preview-name" id="successName">Your name</div>
+              <div class="preview-bio" id="successBio">Your bio.</div>
+              <div class="preview-socials" id="successSocials"></div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:0.75rem;">
+            <button class="btn-next" style="width:100%; text-align:center;" onclick="alert(&#39;Share link copied! stitch.co/&#39; + document.getElementById(&#39;garmentCode&#39;).value)">Copy my profile link</button>
+            <a href="file:///C:/Users/thoma/Downloads/index_2.html#" onclick="showPage(&#39;home&#39;); return false;" style="text-align:center; font-size:0.85rem; color:var(--muted); text-decoration:none; font-family:var(--sans);">Back to home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="bottom-bar" id="bottomBar">
+  <button class="btn-back" id="btnBack" onclick="prevStep()" style="visibility:hidden;">Back</button>
+  <button class="btn-next" id="btnNext" onclick="nextStep()">Continue →</button>
+</div>
+
+<script>
+  var currentStep = 1;
+  var totalSteps = 4;
+  var selectedPlatforms = [];
+  var privacyMode = 'public';
+
+  var steps = [1,2,3,4,5];
+
+  function goToStep(n) {
+    var current = document.getElementById('step' + currentStep);
+    current.classList.remove('active');
+    current.classList.add('exit');
+    setTimeout(function() { current.classList.remove('exit'); }, 400);
+
+    currentStep = n;
+    var next = document.getElementById('step' + currentStep);
+    next.style.transform = 'translateX(40px)';
+    next.classList.add('active');
+    setTimeout(function() { next.style.transform = ''; }, 10);
+
+    updateUI();
+    window.scrollTo(0, 0);
+  }
+
+  function nextStep() {
+    if (currentStep === 1) {
+      var code = document.getElementById('garmentCode').value.trim();
+      if (code.length < 6) {
+        document.getElementById('garmentCode').focus();
+        document.getElementById('garmentCode').style.borderColor = '#d4537e';
+        setTimeout(function() { document.getElementById('garmentCode').style.borderColor = ''; }, 1500);
+        return;
+      }
+    }
+    if (currentStep === 2) {
+      var name = document.getElementById('firstName').value.trim();
+      if (!name) {
+        document.getElementById('firstName').focus();
+        document.getElementById('firstName').style.borderColor = '#d4537e';
+        setTimeout(function() { document.getElementById('firstName').style.borderColor = ''; }, 1500);
+        return;
+      }
+    }
+    if (currentStep < 4) {
+      goToStep(currentStep + 1);
+    } else if (currentStep === 4) {
+      updateSuccessPage();
+      goToStep(5);
+    }
+  }
+
+  function prevStep() {
+    if (currentStep > 1) {
+      var current = document.getElementById('step' + currentStep);
+      current.classList.remove('active');
+
+      currentStep--;
+      var prev = document.getElementById('step' + currentStep);
+      prev.style.transform = 'translateX(-40px)';
+      prev.classList.add('active');
+      setTimeout(function() { prev.style.transform = ''; }, 10);
+
+      updateUI();
+    }
+  }
+
+  function updateUI() {
+    var pct = (currentStep / totalSteps) * 100;
+    if (currentStep > totalSteps) pct = 100;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('navStepInfo').textContent = currentStep <= totalSteps ? 'Step ' + currentStep + ' of ' + totalSteps : 'Complete';
+
+    var btnBack = document.getElementById('btnBack');
+    var btnNext = document.getElementById('btnNext');
+    var bottomBar = document.getElementById('bottomBar');
+
+    btnBack.style.visibility = currentStep > 1 && currentStep <= totalSteps ? 'visible' : 'hidden';
+
+    if (currentStep > totalSteps) {
+      bottomBar.style.display = 'none';
+    } else {
+      bottomBar.style.display = 'flex';
+      btnNext.textContent = currentStep === totalSteps ? 'Activate profile →' : 'Continue →';
+    }
+  }
+
+  function updateCodePreview() {
+    var val = document.getElementById('garmentCode').value;
+    var card = document.getElementById('codeRevealCard');
+    var display = document.getElementById('codeBigDisplay');
+
+    if (val.length === 6) {
+      card.style.opacity = '1';
+      var first4 = val.slice(0, 4);
+      var last2 = val.slice(4);
+      display.innerHTML = first4 + '<span>' + last2 + '</span>';
+    } else {
+      card.style.opacity = '0.3';
+      var placeholder = val + '_ _ _ _ _ _'.split(' ').join('').slice(val.length);
+      display.textContent = val.padEnd(6, '_').split('').join(' ');
+    }
+  }
+
+  function updatePreview() {
+    var name = document.getElementById('firstName').value || 'Your name';
+    var bio = document.getElementById('bio').value || 'Your bio will appear here.';
+    var city = document.getElementById('city').value;
+    var displayBio = city ? bio + ' · ' + city : bio;
+    var code = document.getElementById('garmentCode').value || 'XXXXXX';
+
+    document.getElementById('previewName').textContent = name;
+    document.getElementById('previewBio').textContent = displayBio;
+
+    var f4 = code.slice(0,4), l2 = code.slice(4) || '__';
+    document.getElementById('previewCode').innerHTML = f4 + '<span>' + l2 + '</span>';
+  }
+
+  function togglePlatform(el, platform) {
+    el.classList.toggle('selected');
+    if (el.classList.contains('selected')) {
+      if (!selectedPlatforms.includes(platform)) selectedPlatforms.push(platform);
+    } else {
+      selectedPlatforms = selectedPlatforms.filter(function(p) { return p !== platform; });
+    }
+    renderSocialInputs();
+  }
+
+  function renderSocialInputs() {
+    var container = document.getElementById('socialInputs');
+    container.innerHTML = '';
+    selectedPlatforms.forEach(function(platform) {
+      var row = document.createElement('div');
+      row.className = 'social-input-row';
+      var placeholder = platform === 'INSTAGRAM' || platform === 'TIKTOK' || platform === 'TWITTER' || platform === 'SNAPCHAT' ? '@yourhandle' : 'yourname';
+      row.innerHTML = '<span class="social-input-platform">' + platform + '</span><input type="text" placeholder="' + placeholder + '" id="handle-' + platform + '" oninput="updatePreviewSocials()"/>';
+      container.appendChild(row);
+    });
+    updatePreviewSocials();
+  }
+
+  function updatePreviewSocials() {
+    var container = document.getElementById('previewSocials');
+    container.innerHTML = '';
+    if (selectedPlatforms.length === 0) {
+      container.innerHTML = '<div class="preview-social-row" style="opacity:0.3;"><span class="preview-platform">INSTAGRAM</span><span class="preview-handle">@yourhandle</span><span class="preview-arrow">→</span></div>';
+      return;
+    }
+    selectedPlatforms.forEach(function(platform) {
+      var input = document.getElementById('handle-' + platform);
+      var handle = input ? input.value || '@yourhandle' : '@yourhandle';
+      var row = document.createElement('div');
+      row.className = 'preview-social-row';
+      row.innerHTML = '<span class="preview-platform">' + platform + '</span><span class="preview-handle">' + handle + '</span><span class="preview-arrow">→</span>';
+      container.appendChild(row);
+    });
+  }
+
+  function selectPrivacy(el, mode) {
+    document.querySelectorAll('.privacy-option').forEach(function(o) { o.classList.remove('selected'); });
+    el.classList.add('selected');
+    privacyMode = mode;
+  }
+
+  function updateSuccessPage() {
+    var name = document.getElementById('firstName').value || 'Your name';
+    var bio = document.getElementById('bio').value || '';
+    var city = document.getElementById('city').value;
+    var displayBio = city ? bio + ' · ' + city : bio;
+    var code = document.getElementById('garmentCode').value || 'XXXXXX';
+
+    document.getElementById('successName').textContent = name;
+    document.getElementById('successBio').textContent = displayBio;
+
+    var f4 = code.slice(0,4), l2 = code.slice(4);
+    document.getElementById('successCode').innerHTML = f4 + '<span>' + l2 + '</span>';
+
+    var container = document.getElementById('successSocials');
+    container.innerHTML = '';
+    selectedPlatforms.forEach(function(platform) {
+      var input = document.getElementById('handle-' + platform);
+      var handle = input ? input.value || '@yourhandle' : '@yourhandle';
+      var row = document.createElement('div');
+      row.className = 'preview-social-row';
+      row.innerHTML = '<span class="preview-platform">' + platform + '</span><span class="preview-handle">' + handle + '</span><span class="preview-arrow">→</span>';
+      container.appendChild(row);
+    });
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && currentStep <= totalSteps) nextStep();
+  });
+</script>
+</div>
+
+<div id="page-profile" class="page-section">
+<style>
+.pv-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.25rem 2.5rem;background:#1a1814;border-bottom:1px solid #2a2824;}
+.pv-logo{font-family:var(--mono);font-size:1rem;font-weight:500;letter-spacing:0.2em;color:#f7f3ee;cursor:pointer;}
+.pv-back{font-size:0.8rem;color:#8a847a;display:flex;align-items:center;gap:0.4rem;cursor:pointer;transition:color 0.2s;font-family:var(--sans);background:none;border:none;}
+.pv-back:hover{color:#f7f3ee;}
+.pv-back::before{content:"←";}
+.pv-hero{background:#1a1814;padding:8rem 2rem 3rem;display:flex;flex-direction:column;align-items:center;text-align:center;}
+.pv-member-tag{font-family:var(--mono);font-size:0.65rem;letter-spacing:0.2em;color:#5a5652;margin-bottom:2rem;}
+.pv-code-stack{display:flex;flex-direction:column;align-items:center;line-height:0.95;margin-bottom:2.5rem;}
+.pv-code-row{font-family:var(--mono);font-size:clamp(4rem,14vw,7rem);font-weight:500;letter-spacing:0.08em;color:#f7f3ee;}
+.pv-code-row.accent{color:#d4537e;}
+.pv-avatar{width:80px;height:80px;border-radius:50%;background:#2a2824;border:2px solid #3a3632;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:2rem;color:#d4537e;margin:0 auto 1.25rem;}
+.pv-name{font-family:var(--serif);font-size:clamp(2rem,6vw,3rem);color:#f7f3ee;margin-bottom:0.5rem;}
+.pv-name em{font-style:italic;color:#d4537e;}
+.pv-bio{font-size:0.95rem;font-weight:300;color:#8a847a;line-height:1.7;max-width:36ch;margin:0 auto 0.75rem;}
+.pv-city{font-family:var(--mono);font-size:0.68rem;letter-spacing:0.15em;color:#5a5652;margin-bottom:2.5rem;}
+.pv-body{background:#f7f3ee;padding:2.5rem 1.5rem 6rem;display:flex;flex-direction:column;align-items:center;}
+.pv-section-label{font-family:var(--mono);font-size:0.62rem;letter-spacing:0.2em;color:#c8b89a;margin-bottom:1rem;text-align:center;}
+.pv-socials{width:100%;max-width:480px;display:flex;flex-direction:column;gap:0.6rem;margin-bottom:3rem;}
+.pv-social-btn{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;background:#fff;border:1.5px solid #ede8e0;border-radius:3px;cursor:pointer;text-decoration:none;transition:border-color 0.2s,transform 0.15s;}
+.pv-social-btn:hover{border-color:#d4537e;transform:translateY(-1px);}
+.pv-social-left{display:flex;align-items:center;gap:0.85rem;}
+.pv-social-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:0.62rem;font-weight:500;}
+.pv-social-info{display:flex;flex-direction:column;}
+.pv-social-platform{font-family:var(--mono);font-size:0.62rem;letter-spacing:0.12em;color:#8a847a;margin-bottom:1px;}
+.pv-social-handle{font-size:0.95rem;font-weight:500;color:#1a1814;}
+.pv-social-arrow{font-size:1rem;color:#d4537e;}
+.pv-divider{width:100%;max-width:480px;border:none;border-top:1px solid #ede8e0;margin:0 0 2rem;}
+.pv-tag-row{display:flex;align-items:center;gap:0.5rem;font-family:var(--mono);font-size:0.65rem;letter-spacing:0.12em;color:#c8b89a;margin-bottom:1rem;}
+.pv-tag-dot{width:6px;height:6px;border-radius:50%;background:#d4537e;}
+.pv-no-filter{font-family:var(--serif);font-size:1.1rem;color:#8a847a;font-style:italic;text-align:center;margin-bottom:2rem;}
+.pv-report{font-size:0.72rem;color:#c8b89a;text-decoration:none;cursor:pointer;background:none;border:none;}
+@keyframes pvFadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+</style>
+<div class="pv-nav">
+  <span class="pv-logo" onclick="showPage(&#39;home&#39;)">STITCH</span>
+  <button class="pv-back" onclick="showPage(&#39;lookup&#39;)">Search another code</button>
+</div>
+<div class="pv-hero">
+  <div class="pv-member-tag" id="pvMemberTag">STITCH MEMBER · DROP 001</div>
+  <div class="pv-code-stack">
+    <div class="pv-code-row" id="pvCodeRow1">XK</div>
+    <div class="pv-code-row" id="pvCodeRow2">9M</div>
+    <div class="pv-code-row accent" id="pvCodeRow3">2P</div>
+  </div>
+  <div class="pv-avatar" id="pvAvatar">M</div>
+  <h1 class="pv-name" id="pvName">Maya <em>R.</em></h1>
+  <p class="pv-bio" id="pvBio">Architect. Based in London.</p>
+  <p class="pv-city" id="pvCity">LONDON, UK</p>
+</div>
+<div class="pv-body">
+  <p class="pv-section-label">Find me on</p>
+  <div class="pv-socials" id="pvSocials"></div>
+  <hr class="pv-divider">
+  <div class="pv-tag-row"><div class="pv-tag-dot"></div><span>Verified STITCH member · real person, real garment</span></div>
+  <p class="pv-no-filter">No filter needed.</p>
+  <button class="pv-report">Report this profile</button>
+</div>
+</div>
+
+<div id="page-shop" class="page-section">
+<style>
+.sh-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.25rem 2.5rem;background:var(--off-white);border-bottom:1px solid var(--cream);}
+.sh-logo{font-family:var(--mono);font-size:1rem;font-weight:500;letter-spacing:0.2em;color:var(--ink);cursor:pointer;}
+.sh-nav-links{display:flex;gap:2rem;list-style:none;}
+.sh-nav-links a{font-size:0.8rem;color:var(--muted);text-decoration:none;letter-spacing:0.05em;cursor:pointer;transition:color 0.2s;}
+.sh-nav-links a:hover{color:var(--ink);}
+.sh-cart-btn{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.1em;background:var(--ink);color:var(--off-white);border:none;padding:0.5rem 1.1rem;border-radius:2px;cursor:pointer;transition:background 0.2s;position:relative;}
+.sh-cart-btn:hover{background:var(--blush);}
+.sh-cart-count{position:absolute;top:-6px;right:-6px;width:16px;height:16px;background:var(--blush);border-radius:50%;font-size:9px;display:none;align-items:center;justify-content:center;color:white;}
+.sh-hero{padding:7rem 5rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;min-height:100vh;}
+.sh-hero-left{display:flex;flex-direction:column;}
+.sh-eyebrow{font-family:var(--mono);font-size:0.65rem;letter-spacing:0.2em;color:var(--blush);margin-bottom:1rem;}
+.sh-hero-title{font-family:var(--serif);font-size:clamp(3rem,5vw,4.5rem);line-height:1.05;color:var(--ink);margin-bottom:1rem;}
+.sh-hero-title em{font-style:italic;color:var(--blush);}
+.sh-hero-sub{font-size:0.95rem;font-weight:300;color:var(--muted);line-height:1.75;max-width:38ch;margin-bottom:2rem;}
+.sh-stock-tag{display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--mono);font-size:0.65rem;letter-spacing:0.15em;color:var(--blush);margin-bottom:2rem;}
+.sh-stock-dot{width:6px;height:6px;border-radius:50%;background:var(--blush);animation:pulse 1.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.sh-hero-right{background:var(--cream);border-radius:4px;display:flex;align-items:center;justify-content:center;padding:3rem;min-height:520px;}
+.sh-tee-switcher{display:flex;flex-direction:column;gap:1rem;align-items:center;}
+.sh-colour-pills{display:flex;gap:8px;justify-content:center;margin-top:1.25rem;}
+.sh-colour-pill{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:border-color 0.2s;}
+.sh-tee-label{font-family:var(--mono);font-size:0.65rem;letter-spacing:0.15em;color:var(--muted);text-align:center;}
+.sh-price-row{display:flex;align-items:baseline;gap:0.75rem;margin-bottom:1.5rem;}
+.sh-price{font-family:var(--serif);font-size:2.5rem;color:var(--ink);}
+.sh-price-note{font-size:0.8rem;color:var(--muted);font-weight:300;}
+.sh-size-label{font-family:var(--mono);font-size:0.62rem;letter-spacing:0.18em;color:var(--muted);margin-bottom:0.6rem;display:block;}
+.sh-sizes{display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap;}
+.sh-size-btn{font-family:var(--mono);font-size:0.75rem;width:48px;height:48px;border:1.5px solid var(--cream);border-radius:2px;background:#fff;color:var(--ink);cursor:pointer;transition:border-color 0.2s,background 0.2s;}
+.sh-size-btn.active{border-color:var(--ink);background:var(--ink);color:var(--off-white);}
+.sh-size-btn.sold-out{opacity:0.35;cursor:not-allowed;text-decoration:line-through;}
+.sh-add-btn{width:100%;font-family:var(--mono);font-size:0.85rem;letter-spacing:0.12em;font-weight:500;background:var(--blush);color:var(--off-white);border:none;padding:1.1rem;border-radius:2px;cursor:pointer;transition:background 0.2s;margin-bottom:0.75rem;}
+.sh-add-btn:hover{background:var(--ink);}
+.sh-add-btn.added{background:#1D9E75;}
+.sh-guarantee{display:flex;align-items:center;gap:0.5rem;font-size:0.78rem;font-weight:300;color:var(--muted);justify-content:center;}
+.sh-what{background:var(--ink);padding:5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.sh-what-item{background:#242220;padding:2.5rem 2rem;}
+.sh-what-num{font-family:var(--mono);font-size:0.62rem;letter-spacing:0.18em;color:var(--blush);margin-bottom:1rem;}
+.sh-what-title{font-family:var(--serif);font-size:1.3rem;color:var(--off-white);margin-bottom:0.6rem;font-weight:400;}
+.sh-what-desc{font-size:0.85rem;font-weight:300;color:var(--sand);line-height:1.65;}
+.sh-specs{background:var(--cream);padding:3rem 5rem;display:flex;gap:0;justify-content:center;flex-wrap:wrap;}
+.sh-spec{text-align:center;padding:0 3rem;border-right:1px solid #d0ccc4;}
+.sh-spec:last-child{border-right:none;}
+.sh-spec-val{font-family:var(--serif);font-size:1.5rem;color:var(--ink);margin-bottom:0.25rem;}
+.sh-spec-label{font-family:var(--mono);font-size:0.6rem;letter-spacing:0.15em;color:var(--muted);}
+.sh-size-guide{padding:5rem;max-width:900px;margin:0 auto;}
+.sh-sg-title{font-family:var(--serif);font-size:2rem;color:var(--ink);margin-bottom:0.5rem;}
+.sh-sg-sub{font-size:0.9rem;color:var(--muted);font-weight:300;margin-bottom:2rem;}
+.sh-sg-table{width:100%;border-collapse:collapse;}
+.sh-sg-table th{font-family:var(--mono);font-size:0.62rem;letter-spacing:0.15em;color:var(--muted);padding:0.75rem 1rem;text-align:left;border-bottom:1px solid var(--cream);}
+.sh-sg-table td{font-size:0.9rem;padding:0.85rem 1rem;border-bottom:1px solid var(--cream);color:var(--ink);}
+.sh-sg-table tr:hover td{background:var(--cream);}
+.sh-cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:300;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+.sh-cart-overlay.open{opacity:1;pointer-events:auto;}
+.sh-cart-drawer{position:fixed;top:0;right:0;bottom:0;width:380px;max-width:100vw;background:var(--off-white);z-index:301;transform:translateX(100%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;}
+.sh-cart-drawer.open{transform:translateX(0);}
+.sh-cart-header{padding:1.5rem;border-bottom:1px solid var(--cream);display:flex;align-items:center;justify-content:space-between;}
+.sh-cart-title{font-family:var(--mono);font-size:0.8rem;letter-spacing:0.15em;color:var(--ink);}
+.sh-cart-close{background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--muted);}
+.sh-cart-items{flex:1;padding:1.25rem;overflow-y:auto;}
+.sh-cart-empty{text-align:center;padding:3rem 1rem;}
+.sh-cart-empty p{font-size:0.9rem;color:var(--muted);font-weight:300;margin-top:0.5rem;}
+.sh-cart-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--cream);}
+.sh-cart-item-tee{width:64px;height:64px;border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sh-cart-item-info{flex:1;}
+.sh-cart-item-name{font-size:0.9rem;font-weight:500;color:var(--ink);margin-bottom:3px;}
+.sh-cart-item-meta{font-family:var(--mono);font-size:0.65rem;letter-spacing:0.08em;color:var(--muted);}
+.sh-cart-item-price{font-family:var(--serif);font-size:1.1rem;color:var(--ink);}
+.sh-cart-item-remove{background:none;border:none;color:var(--sand);cursor:pointer;font-size:0.75rem;margin-top:4px;padding:0;}
+.sh-cart-footer{padding:1.25rem;border-top:1px solid var(--cream);}
+.sh-cart-total-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1rem;}
+.sh-cart-total-label{font-family:var(--mono);font-size:0.65rem;letter-spacing:0.15em;color:var(--muted);}
+.sh-cart-total-val{font-family:var(--serif);font-size:1.5rem;color:var(--ink);}
+.sh-checkout-btn{width:100%;font-family:var(--mono);font-size:0.8rem;letter-spacing:0.12em;background:var(--blush);color:var(--off-white);border:none;padding:1rem;border-radius:2px;cursor:pointer;transition:background 0.2s;}
+.sh-checkout-btn:hover{background:var(--ink);}
+.sh-checkout-note{font-size:0.75rem;color:var(--muted);text-align:center;margin-top:0.6rem;font-style:italic;}
+@media(max-width:768px){.sh-nav{padding:1rem 1.25rem;}.sh-nav-links{display:none;}.sh-hero{grid-template-columns:1fr;padding:6rem 1.5rem 3rem;min-height:auto;gap:2rem;}.sh-what{grid-template-columns:1fr;padding:3rem 1.5rem;}.sh-specs{padding:2rem 1.5rem;gap:1.5rem;}.sh-spec{border-right:none;padding:0;}.sh-size-guide{padding:3rem 1.5rem;}}
+</style>
+<div class="sh-nav">
+  <span class="sh-logo" onclick="showPage(&#39;home&#39;)">STITCH</span>
+  <ul class="sh-nav-links">
+    <li><a onclick="showPage(&#39;home&#39;)">Home</a></li>
+    <li><a onclick="showPage(&#39;lookup&#39;)">Find someone</a></li>
+    <li><a onclick="showPage(&#39;about&#39;)">About</a></li>
+  </ul>
+  <button class="sh-cart-btn" onclick="toggleCart()">CART<span class="sh-cart-count" id="shCartCount">0</span></button>
+</div>
+<div class="sh-hero">
+  <div class="sh-hero-left">
+    <p class="sh-eyebrow">Drop 001 — Limited run</p>
+    <h1 class="sh-hero-title">Wear your<br><em>code.</em><br>Own your story.</h1>
+    <p class="sh-hero-sub">Every STITCH tee comes with your unique 6-character code. Buy the tee. Set up your profile. Let the world find you.</p>
+    <div class="sh-stock-tag"><div class="sh-stock-dot"></div><span id="shStockLabel">47 of 200 remaining</span></div>
+    <div class="sh-price-row"><span class="sh-price">£45</span><span class="sh-price-note">Free shipping · unique code included</span></div>
+    <span class="sh-size-label">Colourway</span>
+    <div class="sh-colour-pills" style="justify-content:flex-start;margin-bottom:0.75rem;">
+      <div class="sh-colour-pill" style="background:#f7f3ee;border-color:var(--blush);" onclick="selectColour(this,&#39;off-white&#39;,&#39;#f7f3ee&#39;)"></div>
+      <div class="sh-colour-pill" style="background:#1a1814;" onclick="selectColour(this,&#39;ink&#39;,&#39;#1a1814&#39;)"></div>
+      <div class="sh-colour-pill" style="background:#d4537e;" onclick="selectColour(this,&#39;blush&#39;,&#39;#d4537e&#39;)"></div>
+    </div>
+    <div style="font-family:var(--mono);font-size:0.65rem;letter-spacing:0.12em;color:var(--muted);margin-bottom:1.5rem;" id="shColourName">Off-white</div>
+    <span class="sh-size-label">Size</span>
+    <div class="sh-sizes">
+      <button class="sh-size-btn sold-out" disabled="">XS</button>
+      <button class="sh-size-btn" onclick="selectSize(this,&#39;S&#39;)">S</button>
+      <button class="sh-size-btn active" onclick="selectSize(this,&#39;M&#39;)">M</button>
+      <button class="sh-size-btn" onclick="selectSize(this,&#39;L&#39;)">L</button>
+      <button class="sh-size-btn" onclick="selectSize(this,&#39;XL&#39;)">XL</button>
+      <button class="sh-size-btn sold-out" disabled="">XXL</button>
+    </div>
+    <button class="sh-add-btn" id="shAddBtn" onclick="addToCart()">ADD TO CART →</button>
+    <div class="sh-guarantee">✓ Your unique code is generated at checkout</div>
+  </div>
+  <div class="sh-hero-right">
+    <div class="sh-tee-switcher">
+      <svg id="shTeeSvg" width="300" height="360" viewBox="0 0 300 360" fill="none">
+        <path d="M55 40 L0 100 L50 118 L50 330 L250 330 L250 118 L300 100 L245 40 L195 64 Q150 82 105 64 Z" id="shTeeBody" fill="#f7f3ee" stroke="#e0dbd4" stroke-width="1.5"></path>
+        <text x="150" y="162" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" id="shTeeBrand" fill="#c8b89a" letter-spacing="5">STITCH</text>
+        <text x="150" y="210" text-anchor="middle" font-family="DM Mono,monospace" font-size="58" font-weight="500" id="shCodeRow1" fill="#1a1814" letter-spacing="5">XK</text>
+        <text x="150" y="265" text-anchor="middle" font-family="DM Mono,monospace" font-size="58" font-weight="500" id="shCodeRow2" fill="#1a1814" letter-spacing="5">9M</text>
+        <text x="150" y="318" text-anchor="middle" font-family="DM Mono,monospace" font-size="58" font-weight="500" id="shCodeRow3" fill="#d4537e" letter-spacing="5">2P</text>
+      </svg>
+      <div class="sh-tee-label" id="shTeeLabel">Off-white · Your code here</div>
+      <div class="sh-colour-pills">
+        <div class="sh-colour-pill" style="background:#f7f3ee;border-color:var(--blush);" onclick="selectColour(this,&#39;off-white&#39;,&#39;#f7f3ee&#39;)"></div>
+        <div class="sh-colour-pill" style="background:#1a1814;" onclick="selectColour(this,&#39;ink&#39;,&#39;#1a1814&#39;)"></div>
+        <div class="sh-colour-pill" style="background:#d4537e;" onclick="selectColour(this,&#39;blush&#39;,&#39;#d4537e&#39;)"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sh-what">
+  <div class="sh-what-item"><p class="sh-what-num">01</p><h3 class="sh-what-title">The garment</h3><p class="sh-what-desc">330gsm heavyweight cotton. Pre-shrunk, oversized fit. Your unique code printed bold — built to last, built to be seen.</p></div>
+  <div class="sh-what-item"><p class="sh-what-num">02</p><h3 class="sh-what-title">Your code</h3><p class="sh-what-desc">A unique 6-character code generated at checkout. Nobody else in the world has this code. It links to your profile forever.</p></div>
+  <div class="sh-what-item"><p class="sh-what-num">03</p><h3 class="sh-what-title">Your profile</h3><p class="sh-what-desc">Set up your STITCH profile in minutes. Choose which socials to show. Control your privacy. Update it anytime.</p></div>
+</div>
+<div class="sh-specs">
+  <div class="sh-spec"><div class="sh-spec-val">330g</div><div class="sh-spec-label">Heavyweight cotton</div></div>
+  <div class="sh-spec"><div class="sh-spec-val">OS</div><div class="sh-spec-label">Oversized fit</div></div>
+  <div class="sh-spec"><div class="sh-spec-val">3</div><div class="sh-spec-label">Colourways</div></div>
+  <div class="sh-spec"><div class="sh-spec-val">200</div><div class="sh-spec-label">Units in drop 001</div></div>
+  <div class="sh-spec"><div class="sh-spec-val">2.2B+</div><div class="sh-spec-label">Unique code combinations</div></div>
+</div>
+<div class="sh-size-guide">
+  <h2 class="sh-sg-title">Size guide</h2>
+  <p class="sh-sg-sub">All measurements in cm. When in doubt, size up.</p>
+  <table class="sh-sg-table"><thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Shoulder</th><th>Sleeve</th></tr></thead>
+  <tbody><tr><td>S</td><td>96</td><td>68</td><td>46</td><td>22</td></tr><tr><td>M</td><td>104</td><td>71</td><td>49</td><td>23</td></tr><tr><td>L</td><td>112</td><td>74</td><td>52</td><td>24</td></tr><tr><td>XL</td><td>120</td><td>77</td><td>55</td><td>25</td></tr></tbody></table>
+</div>
+<div class="sh-cart-overlay" id="shCartOverlay" onclick="toggleCart()"></div>
+<div class="sh-cart-drawer" id="shCartDrawer">
+  <div class="sh-cart-header"><span class="sh-cart-title">YOUR CART</span><button class="sh-cart-close" onclick="toggleCart()">✕</button></div>
+  <div class="sh-cart-items" id="shCartItems"><div class="sh-cart-empty" id="shCartEmpty"><p>Your cart is empty.</p><p>Add a tee to get started.</p></div></div>
+  <div class="sh-cart-footer" id="shCartFooter" style="display:none;">
+    <div class="sh-cart-total-row"><span class="sh-cart-total-label">TOTAL</span><span class="sh-cart-total-val" id="shCartTotal">£0</span></div>
+    <button class="sh-checkout-btn" onclick="handleCheckout()">CHECKOUT →</button>
+    <p class="sh-checkout-note">Your unique code is assigned at checkout.</p>
+  </div>
+</div>
+</div>
+
+<div id="page-about" class="page-section">
+<style>
+.ab-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.25rem 2.5rem;background:transparent;transition:background 0.3s;border-bottom:1px solid transparent;}
+.ab-nav.scrolled{background:var(--ink);border-color:#2a2824;}
+.ab-logo{font-family:var(--mono);font-size:1rem;font-weight:500;letter-spacing:0.2em;color:var(--off-white);cursor:pointer;}
+.ab-nav-links{display:flex;gap:2rem;list-style:none;}
+.ab-nav-links a{font-size:0.8rem;color:#5a5652;text-decoration:none;cursor:pointer;transition:color 0.2s;}
+.ab-nav-links a:hover{color:var(--off-white);}
+.ab-shop-btn{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.1em;background:var(--blush);color:var(--off-white);border:none;padding:0.5rem 1.1rem;border-radius:2px;cursor:pointer;}
+.ab-opening{background:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 5rem;position:relative;overflow:hidden;}
+.ab-opening-bg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0.04;pointer-events:none;font-family:var(--mono);font-size:8rem;font-weight:500;color:var(--off-white);letter-spacing:0.1em;line-height:0.9;user-select:none;}
+.ab-tag{font-family:var(--mono);font-size:0.65rem;letter-spacing:0.25em;color:var(--blush);margin-bottom:1.5rem;}
+.ab-opening-title{font-family:var(--serif);font-size:clamp(3rem,8vw,6rem);line-height:1.05;color:var(--off-white);margin-bottom:1.5rem;}
+.ab-opening-title em{font-style:italic;color:var(--blush);}
+.ab-opening-sub{font-size:1rem;font-weight:300;color:#5a5652;line-height:1.75;max-width:44ch;margin:0 auto 3rem;}
+.ab-scroll-hint{font-family:var(--mono);font-size:0.6rem;letter-spacing:0.2em;color:#3a3632;display:flex;flex-direction:column;align-items:center;gap:0.5rem;}
+.ab-scroll-line{width:1px;height:40px;background:#3a3632;}
+.ab-problem{background:var(--off-white);padding:8rem 5rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+.ab-section-label{font-family:var(--mono);font-size:0.62rem;letter-spacing:0.2em;color:var(--blush);margin-bottom:1rem;}
+.ab-problem h2{font-family:var(--serif);font-size:clamp(2.5rem,4vw,3.5rem);line-height:1.1;color:var(--ink);margin-bottom:1.5rem;}
+.ab-problem h2 em{font-style:italic;color:var(--blush);}
+.ab-problem p{font-size:0.95rem;font-weight:300;color:var(--muted);line-height:1.8;margin-bottom:1rem;}
+.ab-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--cream);}
+.ab-stat{background:var(--off-white);padding:2rem;}
+.ab-stat-num{font-family:var(--serif);font-size:2.5rem;color:var(--ink);margin-bottom:0.25rem;}
+.ab-stat-num em{font-style:italic;color:var(--blush);}
+.ab-stat-desc{font-size:0.8rem;font-weight:300;color:var(--muted);line-height:1.5;}
+.ab-manifesto{background:var(--blush);padding:8rem 5rem;text-align:center;}
+.ab-manifesto-title{font-family:var(--serif);font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.1;color:var(--off-white);max-width:20ch;margin:0 auto 2rem;}
+.ab-manifesto-body{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:900px;margin:0 auto;text-align:left;}
+.ab-manifesto-point{border-top:1px solid rgba(247,243,238,0.3);padding-top:1.25rem;}
+.ab-manifesto-num{font-family:var(--mono);font-size:0.6rem;letter-spacing:0.18em;color:rgba(247,243,238,0.5);margin-bottom:0.6rem;}
+.ab-manifesto-point p{font-size:0.9rem;font-weight:300;color:rgba(247,243,238,0.85);line-height:1.7;}
+.ab-values{background:var(--cream);padding:8rem 5rem;}
+.ab-values h2{font-family:var(--serif);font-size:clamp(2.5rem,4vw,3.5rem);color:var(--ink);margin-bottom:4rem;line-height:1.1;}
+.ab-values h2 em{font-style:italic;color:var(--blush);}
+.ab-values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.ab-value-card{background:var(--off-white);padding:2.5rem 2rem;transition:background 0.2s;}
+.ab-value-card:hover{background:var(--blush-light);}
+.ab-value-icon{width:36px;height:36px;border-radius:50%;background:var(--blush-light);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;}
+.ab-value-icon-dot{width:10px;height:10px;border-radius:50%;background:var(--blush);}
+.ab-value-title{font-family:var(--serif);font-size:1.3rem;color:var(--ink);margin-bottom:0.6rem;font-weight:400;}
+.ab-value-desc{font-size:0.85rem;font-weight:300;color:var(--muted);line-height:1.65;}
+.ab-cta{background:var(--off-white);padding:8rem 5rem;text-align:center;border-top:1px solid var(--cream);}
+.ab-cta h2{font-family:var(--serif);font-size:clamp(2.5rem,5vw,4rem);color:var(--ink);margin-bottom:1rem;line-height:1.1;}
+.ab-cta h2 em{font-style:italic;color:var(--blush);}
+.ab-cta p{font-size:0.95rem;font-weight:300;color:var(--muted);max-width:38ch;margin:0 auto 2.5rem;line-height:1.75;}
+.ab-cta-btns{display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap;}
+.ab-btn-primary{font-family:var(--mono);font-size:0.8rem;letter-spacing:0.1em;font-weight:500;background:var(--blush);color:var(--off-white);padding:0.9rem 2rem;border:none;border-radius:2px;cursor:pointer;transition:background 0.2s;}
+.ab-btn-primary:hover{background:var(--ink);}
+.ab-btn-ghost{font-size:0.85rem;color:var(--muted);background:none;border:none;cursor:pointer;font-family:var(--sans);}
+.ab-footer{background:var(--ink);padding:2rem 5rem;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #2a2824;}
+.ab-footer-logo{font-family:var(--mono);font-size:0.85rem;letter-spacing:0.2em;color:var(--off-white);}
+.ab-footer-tagline{font-size:0.75rem;color:#3a3632;font-style:italic;}
+.ab-footer-links{display:flex;gap:1.5rem;list-style:none;}
+.ab-footer-links a{font-size:0.75rem;color:#3a3632;text-decoration:none;cursor:pointer;transition:color 0.2s;}
+.ab-footer-links a:hover{color:var(--blush);}
+@media(max-width:768px){.ab-nav{padding:1rem 1.25rem;}.ab-nav-links{display:none;}.ab-opening{padding:7rem 1.5rem 4rem;}.ab-problem{grid-template-columns:1fr;padding:5rem 1.5rem;gap:3rem;}.ab-manifesto{padding:5rem 1.5rem;}.ab-manifesto-body{grid-template-columns:1fr;}.ab-values{padding:5rem 1.5rem;}.ab-values-grid{grid-template-columns:1fr;}.ab-cta{padding:5rem 1.5rem;}.ab-footer{flex-direction:column;gap:1rem;padding:2rem 1.5rem;text-align:center;}}
+</style>
+<div class="ab-nav" id="abNav">
+  <span class="ab-logo" onclick="showPage(&#39;home&#39;)">STITCH</span>
+  <ul class="ab-nav-links"><li><a onclick="showPage(&#39;lookup&#39;)">Find someone</a></li><li><a onclick="showPage(&#39;shop&#39;)">Shop</a></li><li><a onclick="showPage(&#39;setup&#39;)">Set up profile</a></li></ul>
+  <button class="ab-shop-btn" onclick="showPage(&#39;shop&#39;)">SHOP DROP 001 →</button>
+</div>
+<div class="ab-opening">
+  <div class="ab-opening-bg"><div>XK9M2P</div><div>TR5S8L</div><div>AB2X0C</div></div>
+  <p class="ab-tag">Our story</p>
+  <h1 class="ab-opening-title">We didn’t build an app. We built a <em>reason</em> to go outside.</h1>
+  <p class="ab-opening-sub">Romance isn’t dead. People just forgot how to start. STITCH is our answer — a clothing brand built around one idea: what if your clothes could introduce you?</p>
+  <div class="ab-scroll-hint"><div class="ab-scroll-line"></div><span>SCROLL</span></div>
+</div>
+<div class="ab-problem">
+  <div>
+    <p class="ab-section-label">The problem</p>
+    <h2>Dating apps broke<br><em>something real.</em></h2>
+    <p>We’ve all been there. You swipe through hundreds of profiles and nothing feels real. A photo from five years ago. A bio written for an algorithm. A person who doesn’t exist the way they presented themselves.</p>
+    <p>Gen Z is burned out. Nearly 80% of young adults find dating apps exhausting. Meanwhile the real world is full of interesting people — you just never know how to start.</p>
+  </div>
+  <div class="ab-stat-grid">
+    <div class="ab-stat"><div class="ab-stat-num">79<em>%</em></div><div class="ab-stat-desc">of 18–25 year olds say dating apps feel exhausting or inauthentic</div></div>
+    <div class="ab-stat"><div class="ab-stat-num">3<em>x</em></div><div class="ab-stat-desc">more likely to form a lasting connection when you meet someone in person first</div></div>
+    <div class="ab-stat"><div class="ab-stat-num">0</div><div class="ab-stat-desc">other clothing brands have ever tried to solve this. Until now.</div></div>
+    <div class="ab-stat"><div class="ab-stat-num">1<em>st</em></div><div class="ab-stat-desc">wearable social discovery network in history. We checked.</div></div>
+  </div>
+</div>
+<div class="ab-manifesto">
+  <h2 class="ab-manifesto-title">We believe the best relationships start IRL.</h2>
+  <div class="ab-manifesto-body">
+    <div class="ab-manifesto-point"><div class="ab-manifesto-num">01</div><p>Real people exist in the real world. You’ve already seen them. You just need a way to reach them.</p></div>
+    <div class="ab-manifesto-point"><div class="ab-manifesto-num">02</div><p>No filters. No catfishing. When you find someone through STITCH, you already know they’re real — you saw them.</p></div>
+    <div class="ab-manifesto-point"><div class="ab-manifesto-num">03</div><p>Connection should feel natural. STITCH removes the awkward part — not the human part.</p></div>
+  </div>
+</div>
+<div class="ab-values">
+  <h2>What we stand <em>for.</em></h2>
+  <div class="ab-values-grid">
+    <div class="ab-value-card"><div class="ab-value-icon"><div class="ab-value-icon-dot"></div></div><div class="ab-value-title">Radical authenticity</div><div class="ab-value-desc">You can’t catfish someone you already met in real life. The physical world is our verification system.</div></div>
+    <div class="ab-value-card"><div class="ab-value-icon"><div class="ab-value-icon-dot"></div></div><div class="ab-value-title">Privacy by design</div><div class="ab-value-desc">You control everything. Choose which socials to show. Set your profile to public, members-only, or off entirely.</div></div>
+    <div class="ab-value-card"><div class="ab-value-icon"><div class="ab-value-icon-dot"></div></div><div class="ab-value-title">Quality over noise</div><div class="ab-value-desc">200 perfect tees rather than 200,000 forgettable ones. Drop 001 is limited. Every drop will be.</div></div>
+    <div class="ab-value-card"><div class="ab-value-icon"><div class="ab-value-icon-dot"></div></div><div class="ab-value-title">IRL first</div><div class="ab-value-desc">The app is a bridge, not the destination. We exist to get people talking face to face.</div></div>
+    <div class="ab-value-card"><div class="ab-value-icon"><div class="ab-value-icon-dot"></div></div><div class="ab-value-title">Wearability</div><div class="ab-value-desc">The code is a design feature, not a label. If the tee wasn’t something people wanted to wear, none of this would work.</div></div>
+    <div class="ab-value-card"><div class="ab-value-icon"><div class="ab-value-icon-dot"></div></div><div class="ab-value-title">No filter needed</div><div class="ab-value-desc">Our tagline is our promise. No AI photos, no fake personas. Just people, as they actually are.</div></div>
+  </div>
+</div>
+<div class="ab-cta">
+  <h2>Ready to be <em>found?</em></h2>
+  <p>Drop 001 is limited to 200 units. Join the waitlist or grab your tee before they’re gone.</p>
+  <div class="ab-cta-btns">
+    <button class="ab-btn-primary" onclick="showPage(&#39;shop&#39;)">SHOP DROP 001</button>
+    <button class="ab-btn-ghost" onclick="showPage(&#39;lookup&#39;)">Find someone first →</button>
+  </div>
+</div>
+<div class="ab-footer">
+  <span class="ab-footer-logo">STITCH</span>
+  <span class="ab-footer-tagline">No filter needed.</span>
+  <ul class="ab-footer-links"><li><a onclick="showPage(&#39;shop&#39;)">Shop</a></li><li><a onclick="showPage(&#39;lookup&#39;)">Find someone</a></li><li><a onclick="showPage(&#39;setup&#39;)">Set up profile</a></li><li><a onclick="showPage(&#39;home&#39;)">Home</a></li></ul>
+</div>
+</div>
+
+<script>
+function showPage(page) {
+  var all = document.querySelectorAll('.page-section');
+  for (var i = 0; i < all.length; i++) { all[i].classList.remove('active'); }
+  var target = document.getElementById('page-' + page);
+  if (target) { target.classList.add('active'); window.scrollTo(0,0); }
+}
+
+var DEMO_PROFILES = {
+  'XK9M2P': { name:'Maya R.', city:'London', bio:'Architect. Loves record shops, early mornings, and good coffee.', drop:'Drop 001 · Off-white', socials:[{platform:'INSTAGRAM',handle:'@maya.builds'},{platform:'TIKTOK',handle:'@mayabuilds'},{platform:'SPOTIFY',handle:'mayar_music'}] },
+  'TR5S8L': { name:'Jordan K.', city:'Manchester', bio:'Filmmaker & photographer. Shooting mostly on film.', drop:'Drop 001 · Ink', socials:[{platform:'INSTAGRAM',handle:'@jordan.frames'},{platform:'VSCO',handle:'jordankfilm'}] },
+  'AB2X0C': { name:'Sofia M.', city:'London', bio:'Graphic designer. Interested in type, space, and quiet beauty.', drop:'Drop 001 · Blush', socials:[{platform:'INSTAGRAM',handle:'@sofiamakers'},{platform:'TWITTER',handle:'@sofia_m_'}] }
+};
+var PLATFORM_ICONS = { 'INSTAGRAM':['IG','#fce4ec','#c2185b'],'TIKTOK':['TK','#e8f5e9','#2e7d32'],'TWITTER':['TW','#e3f2fd','#1565c0'],'SPOTIFY':['SP','#e8f5e9','#1b5e20'],'SNAPCHAT':['SC','#fffde7','#f57f17'],'LINKEDIN':['LI','#e3f2fd','#0d47a1'],'VSCO':['VS','#f3e5f5','#6a1b9a'],'PINTEREST':['PT','#fce4ec','#880e4f'] };
+
+function onCodeType() { var v=document.getElementById('codeInput').value.toUpperCase(); document.getElementById('codeInput').value=v; for(var i=0;i<6;i++){var d=document.getElementById('cd'+i);if(d)d.classList.toggle('filled',i<v.length);} hideAllPanels(); }
+function tryCode(c) { document.getElementById('codeInput').value=c; onCodeType(); setTimeout(doLookup,80); }
+function hideAllPanels() { ['loadingPanel','notFoundPanel','profilePanel'].forEach(function(id){var e=document.getElementById(id);if(e)e.classList.remove('visible');}); }
+function showPanel(id) { hideAllPanels(); setTimeout(function(){var e=document.getElementById(id);if(e)e.classList.add('visible');},30); }
+function doLookup() {
+  var f=document.getElementById('codeInput'); if(!f) return;
+  var code=f.value.trim().toUpperCase(); if(code.length<6){f.focus();return;}
+  var lt=document.getElementById('loadingText'); if(lt)lt.textContent='Searching for '+code+'...';
+  showPanel('loadingPanel');
+  setTimeout(function(){
+    var p=DEMO_PROFILES[code];
+    if(p){ renderProfile(code,p); showPanel('profilePanel');
+      var ex=document.getElementById('viewProfileBtn'); if(ex)ex.remove();
+      var btn=document.createElement('a'); btn.id='viewProfileBtn'; btn.href='#';
+      btn.style.cssText='display:block;margin-top:0.75rem;font-family:var(--mono);font-size:0.75rem;letter-spacing:0.1em;background:var(--blush);color:var(--off-white);padding:0.75rem 1.25rem;border-radius:2px;text-align:center;text-decoration:none;';
+      btn.textContent='VIEW FULL PROFILE →';
+      btn.onclick=function(e){e.preventDefault();loadProfile(code,p);showPage('profile');};
+      var panel=document.getElementById('profilePanel'); if(panel)panel.appendChild(btn);
+    } else { showPanel('notFoundPanel'); }
+  },900);
+}
+function renderProfile(code,profile) {
+  var l2=code.slice(-2),f4=code.slice(0,4);
+  var rc=document.getElementById('resultCode'); if(rc)rc.innerHTML=f4+'<span>'+l2+'</span>';
+  var rn=document.getElementById('resultName'); if(rn)rn.textContent=profile.name;
+  var rb=document.getElementById('resultBio'); if(rb)rb.textContent=profile.bio;
+  var rbg=document.getElementById('resultBadge'); if(rbg)rbg.innerHTML='STITCH MEMBER<br/>'+profile.drop;
+  var grid=document.getElementById('socialsGrid'); if(!grid)return; grid.innerHTML='';
+  profile.socials.forEach(function(s){var row=document.createElement('div');row.className='social-row';row.innerHTML='<span class="social-platform">'+s.platform+'</span><span class="social-handle">'+s.handle+'</span><span class="social-arrow">→</span>';grid.appendChild(row);});
+}
+function loadProfile(code,profile) {
+  var c=code.toUpperCase();
+  var r1=document.getElementById('pvCodeRow1'); if(r1)r1.textContent=c.slice(0,2);
+  var r2=document.getElementById('pvCodeRow2'); if(r2)r2.textContent=c.slice(2,4);
+  var r3=document.getElementById('pvCodeRow3'); if(r3)r3.textContent=c.slice(4,6);
+  var av=document.getElementById('pvAvatar'); if(av)av.textContent=profile.name.charAt(0);
+  var np=profile.name.trim().split(' ');
+  var pn=document.getElementById('pvName'); if(pn)pn.innerHTML=np[0]+(np.length>1?' <em>'+np.slice(1).join(' ')+'</em>':'');
+  var pb=document.getElementById('pvBio'); if(pb)pb.textContent=profile.bio;
+  var pc=document.getElementById('pvCity'); if(pc)pc.textContent=profile.city?profile.city.toUpperCase():'';
+  var mt=document.getElementById('pvMemberTag'); if(mt)mt.textContent='STITCH MEMBER · '+(profile.drop||'DROP 001');
+  var cont=document.getElementById('pvSocials'); if(!cont)return; cont.innerHTML='';
+  profile.socials.forEach(function(s){var icons=PLATFORM_ICONS[s.platform]||['??','#f1f1f1','#555'];var btn=document.createElement('a');btn.className='pv-social-btn';btn.href='#';btn.onclick=function(e){e.preventDefault();};btn.innerHTML='<div class="pv-social-left"><div class="pv-social-icon" style="background:'+icons[1]+';color:'+icons[2]+'">'+icons[0]+'</div><div class="pv-social-info"><span class="pv-social-platform">'+s.platform+'</span><span class="pv-social-handle">'+s.handle+'</span></div></div><span class="pv-social-arrow">→</span>';cont.appendChild(btn);});
+}
+document.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=document.querySelector('.page-section.active');if(a&&a.id==='page-lookup')doLookup();if(a&&a.id==='page-setup')nextStep();}});
+
+var selectedPlatforms=[],privacyMode='public',currentStep=1,totalSteps=4;
+function goToStep(n){var cur=document.getElementById('step'+currentStep);if(cur){cur.classList.remove('active');cur.classList.add('exit');setTimeout(function(){cur.classList.remove('exit');},400);}currentStep=n;var nxt=document.getElementById('step'+currentStep);if(nxt){nxt.style.transform='translateX(40px)';nxt.classList.add('active');setTimeout(function(){nxt.style.transform='';},10);}updateStepUI();window.scrollTo(0,0);}
+function nextStep(){if(currentStep===1){var c=document.getElementById('garmentCode');if(!c||c.value.trim().length<6){if(c){c.focus();c.style.borderColor='#d4537e';setTimeout(function(){c.style.borderColor='';},1500);}return;}}if(currentStep===2){var n=document.getElementById('firstName');if(!n||!n.value.trim()){if(n){n.focus();n.style.borderColor='#d4537e';setTimeout(function(){n.style.borderColor='';},1500);}return;}}if(currentStep<4){goToStep(currentStep+1);}else if(currentStep===4){updateSuccessPage();goToStep(5);}}
+function prevStep(){if(currentStep>1){var cur=document.getElementById('step'+currentStep);if(cur)cur.classList.remove('active');currentStep--;var prev=document.getElementById('step'+currentStep);if(prev){prev.style.transform='translateX(-40px)';prev.classList.add('active');setTimeout(function(){prev.style.transform='';},10);}updateStepUI();}}
+function updateStepUI(){var pf=document.getElementById('progressFill');if(pf)pf.style.width=(Math.min(currentStep,totalSteps)/totalSteps*100)+'%';var ns=document.getElementById('navStepInfo');if(ns)ns.textContent=currentStep<=totalSteps?'Step '+currentStep+' of '+totalSteps:'Complete';var bb=document.getElementById('btnBack');if(bb)bb.style.visibility=(currentStep>1&&currentStep<=totalSteps)?'visible':'hidden';var bn=document.getElementById('btnNext');if(bn)bn.textContent=currentStep===totalSteps?'Activate profile →':'Continue →';var bar=document.getElementById('bottomBar');if(bar)bar.style.display=currentStep>totalSteps?'none':'flex';}
+function updateCodePreview(){var v=document.getElementById('garmentCode');if(!v)return;var val=v.value;var card=document.getElementById('codeRevealCard');var disp=document.getElementById('codeBigDisplay');if(!card||!disp)return;if(val.length===6){card.style.opacity='1';disp.innerHTML=val.slice(0,4)+'<span>'+val.slice(4)+'</span>';}else{card.style.opacity='0.3';disp.textContent=val.padEnd(6,'_').split('').join(' ');}}
+function updatePreview(){var name=document.getElementById('firstName');var bio=document.getElementById('bio');var city=document.getElementById('city');var code=document.getElementById('garmentCode');var pn=document.getElementById('previewName');var pb=document.getElementById('previewBio');var pc=document.getElementById('previewCode');if(pn)pn.textContent=(name&&name.value)?name.value:'Your name';var bt=(bio&&bio.value)?bio.value:'Your bio will appear here.';var ct=(city&&city.value)?' · '+city.value:'';if(pb)pb.textContent=bt+ct;var cv=(code&&code.value)?code.value:'XXXXXX';if(pc)pc.innerHTML=cv.slice(0,4)+'<span>'+(cv.slice(4)||'__')+'</span>';}
+function togglePlatform(el,platform){el.classList.toggle('selected');if(el.classList.contains('selected')){if(!selectedPlatforms.includes(platform))selectedPlatforms.push(platform);}else{selectedPlatforms=selectedPlatforms.filter(function(p){return p!==platform;});}renderSocialInputs();}
+function renderSocialInputs(){var c=document.getElementById('socialInputs');if(!c)return;c.innerHTML='';selectedPlatforms.forEach(function(platform){var row=document.createElement('div');row.className='social-input-row';var ph=['INSTAGRAM','TIKTOK','TWITTER','SNAPCHAT'].includes(platform)?'@yourhandle':'yourname';row.innerHTML='<span class="social-input-platform">'+platform+'</span><input type="text" placeholder="'+ph+'" id="handle-'+platform+'" oninput="updatePreviewSocials()"/>';c.appendChild(row);});updatePreviewSocials();}
+function updatePreviewSocials(){var c=document.getElementById('previewSocials');if(!c)return;c.innerHTML='';if(selectedPlatforms.length===0){c.innerHTML='<div class="preview-social-row" style="opacity:0.3;"><span class="preview-platform">INSTAGRAM</span><span class="preview-handle">@yourhandle</span><span class="preview-arrow">→</span></div>';return;}selectedPlatforms.forEach(function(platform){var inp=document.getElementById('handle-'+platform);var handle=inp?(inp.value||'@yourhandle'):'@yourhandle';var row=document.createElement('div');row.className='preview-social-row';row.innerHTML='<span class="preview-platform">'+platform+'</span><span class="preview-handle">'+handle+'</span><span class="preview-arrow">→</span>';c.appendChild(row);});}
+function selectPrivacy(el,mode){document.querySelectorAll('.privacy-option').forEach(function(o){o.classList.remove('selected');});el.classList.add('selected');privacyMode=mode;}
+function updateSuccessPage(){var name=document.getElementById('firstName');var bio=document.getElementById('bio');var city=document.getElementById('city');var code=document.getElementById('garmentCode');var sn=document.getElementById('successName');var sb=document.getElementById('successBio');var sc=document.getElementById('successCode');if(sn)sn.textContent=(name&&name.value)?name.value:'Your name';var bt=(bio&&bio.value)?bio.value:'';var ct=(city&&city.value)?' · '+city.value:'';if(sb)sb.textContent=bt+ct;var cv=(code&&code.value)?code.value:'XXXXXX';if(sc)sc.innerHTML=cv.slice(0,4)+'<span>'+cv.slice(4)+'</span>';var cont=document.getElementById('successSocials');if(!cont)return;cont.innerHTML='';selectedPlatforms.forEach(function(platform){var inp=document.getElementById('handle-'+platform);var handle=inp?(inp.value||'@yourhandle'):'@yourhandle';var row=document.createElement('div');row.className='preview-social-row';row.innerHTML='<span class="preview-platform">'+platform+'</span><span class="preview-handle">'+handle+'</span><span class="preview-arrow">→</span>';cont.appendChild(row);});}
+
+var shCart=[],shSelectedSize='M',shSelectedColour='off-white';
+var shColourConfig={'off-white':{bg:'#f7f3ee',stroke:'#e0dbd4',textMain:'#1a1814',brand:'#c8b89a'},'ink':{bg:'#1a1814',stroke:'#2a2824',textMain:'#f7f3ee',brand:'#4a4844'},'blush':{bg:'#d4537e',stroke:'#c04570',textMain:'#fff',brand:'rgba(255,255,255,0.5)'}};
+function selectSize(el,size){document.querySelectorAll('.sh-size-btn').forEach(function(b){b.classList.remove('active');});el.classList.add('active');shSelectedSize=size;}
+function selectColour(el,colour,hex){document.querySelectorAll('.sh-colour-pill').forEach(function(p){p.style.borderColor='transparent';});el.style.borderColor='var(--blush)';shSelectedColour=colour;var label=colour.charAt(0).toUpperCase()+colour.slice(1);var cn=document.getElementById('shColourName');if(cn)cn.textContent=label;var tl=document.getElementById('shTeeLabel');if(tl)tl.textContent=label+' · Your code here';updateTeeSvg(colour);}
+function updateTeeSvg(colour){var c=shColourConfig[colour];if(!c)return;var body=document.getElementById('shTeeBody');var r1=document.getElementById('shCodeRow1');var r2=document.getElementById('shCodeRow2');var br=document.getElementById('shTeeBrand');if(body){body.setAttribute('fill',c.bg);body.setAttribute('stroke',c.stroke);}if(r1)r1.setAttribute('fill',c.textMain);if(r2)r2.setAttribute('fill',c.textMain);if(br)br.setAttribute('fill',c.brand);}
+function addToCart(){var btn=document.getElementById('shAddBtn');var label=shSelectedColour.charAt(0).toUpperCase()+shSelectedColour.slice(1);shCart.push({colour:label,size:shSelectedSize,price:45});updateCartUI();if(btn){btn.textContent='ADDED ✓';btn.classList.add('added');setTimeout(function(){btn.textContent='ADD TO CART →';btn.classList.remove('added');},1800);}setTimeout(function(){toggleCart(true);},300);}
+function removeFromCart(idx){shCart.splice(idx,1);updateCartUI();}
+function updateCartUI(){var count=shCart.length;var ce=document.getElementById('shCartCount');if(ce){ce.textContent=count;ce.style.display=count>0?'flex':'none';}var sl=document.getElementById('shStockLabel');if(sl)sl.textContent=Math.max(0,47-count)+' of 200 remaining';var ie=document.getElementById('shCartItems');var ee=document.getElementById('shCartEmpty');var fe=document.getElementById('shCartFooter');var te=document.getElementById('shCartTotal');if(!ie)return;if(count===0){if(ee)ee.style.display='block';if(fe)fe.style.display='none';ie.innerHTML='';if(ee)ie.appendChild(ee);return;}if(ee)ee.style.display='none';if(fe)fe.style.display='block';var total=shCart.reduce(function(s,i){return s+i.price;},0);if(te)te.textContent='£'+total;var colours={'Off-white':'#f7f3ee','Ink':'#1a1814','Blush':'#d4537e'};var textCol={'Off-white':'#1a1814','Ink':'#f7f3ee','Blush':'#fff'};ie.innerHTML='';shCart.forEach(function(item,idx){var bg=colours[item.colour]||'#f7f3ee';var tx=textCol[item.colour]||'#1a1814';var div=document.createElement('div');div.className='sh-cart-item';div.innerHTML='<div class="sh-cart-item-tee" style="background:'+bg+';"><svg width="40" height="48" viewBox="0 0 40 48"><path d="M8 5L0 13 7 16 7 44 33 44 33 16 40 13 32 5 26 8Q20 11 14 8Z" fill="'+bg+'" stroke="'+(bg==='#f7f3ee'?'#ddd':'rgba(255,255,255,0.2)')+'" stroke-width="1"/><text x="20" y="32" text-anchor="middle" font-family="monospace" font-size="7" font-weight="700" fill="'+tx+'">XK9M</text></svg></div><div class="sh-cart-item-info"><div class="sh-cart-item-name">STITCH Tee — '+item.colour+'</div><div class="sh-cart-item-meta">Size '+item.size+' · Unique code included</div><button class="sh-cart-item-remove" onclick="removeFromCart('+idx+')">Remove</button></div><div class="sh-cart-item-price">£'+item.price+'</div>';ie.appendChild(div);});if(ee)ie.appendChild(ee);}
+var shCartOpen=false;
+function toggleCart(f){shCartOpen=f===true?true:!shCartOpen;var o=document.getElementById('shCartOverlay');var d=document.getElementById('shCartDrawer');if(o)o.classList.toggle('open',shCartOpen);if(d)d.classList.toggle('open',shCartOpen);}
+function handleCheckout(){toggleCart();alert('Checkout coming soon! Your unique STITCH code will be generated after payment.');}
+
+window.addEventListener('scroll',function(){var nav=document.getElementById('abNav');if(nav){var ap=document.getElementById('page-about');if(ap&&ap.classList.contains('active'))nav.classList.toggle('scrolled',window.scrollY>60);}});
+
+function handleWaitlist(){var email=document.getElementById('emailInput');var confirm=document.getElementById('waitlist-confirm');if(!email||!email.value||!email.value.includes('@')){if(confirm){confirm.style.color='#8a847a';confirm.textContent='Please enter a valid email.';}return;}if(confirm){confirm.style.color='#d4537e';confirm.textContent='\u2756 You are on the list. We will find you when the drop goes live.';}if(email)email.value='';}
+
+showPage('home');
+</script>
+
+</body></html>
